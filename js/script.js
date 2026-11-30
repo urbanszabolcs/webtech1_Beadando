@@ -4,15 +4,6 @@
    ========================================================= */
 
 $(document).ready(function () {
-    function showApiFieldErrors(fieldErrors, fields) {
-        Object.entries(fieldErrors || {}).forEach(function ([field, message]) {
-            const target = fields[field];
-            if (!target) return;
-            $(target.control).addClass("hibas-mezo");
-            $(target.error).text(message);
-        });
-    }
-
     // ---------------------------------------------------------
     // 1. ELEMEK KIVÁLASZTÁSA (tag név, osztály, azonosító alapján)
     // ---------------------------------------------------------
@@ -213,7 +204,7 @@ $(document).ready(function () {
         }
     });
 
-    $("#foglalas-urlap").submit(async function (e) {
+    $("#foglalas-urlap").submit(function (e) {
         e.preventDefault();
         let ervenyes = true;
 
@@ -288,57 +279,14 @@ $(document).ready(function () {
             ervenyes = false;
         }
 
-        // A szerveroldali API tárolja és újraellenőrzi a foglalást
+        // A foglalás adatai csak ezen a böngészőoldalon jelennek meg.
         if (ervenyes) {
             const nev = $("#nev").val().trim();
             const valasztottLetszam = $("#letszam").val();
             const asztal = $("input[name='asztalTipus']:checked").val();
-            const submitButton = $(this).find("button[type='submit']");
-            submitButton.prop("disabled", true);
-            try {
-                const response = await fetch("/api/reservations", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        name: nev,
-                        date: datumStr,
-                        time: idopont,
-                        partySize: Number(valasztottLetszam),
-                        tablePreference: asztal,
-                        decorColor: $("#dekor-szin").val(),
-                        notes: $("#megjegyzes").val(),
-                        acceptedTerms: $("#elfogad").is(":checked")
-                    })
-                });
-                const result = await response.json();
-                if (!response.ok) {
-                    showApiFieldErrors(result.fieldErrors, {
-                        name: { control: "#nev", error: "#hiba-nev" },
-                        date: { control: "#datum", error: "#hiba-datum" },
-                        time: { control: "#idopont", error: "#hiba-idopont" },
-                        partySize: { control: "#letszam", error: "#hiba-letszam" },
-                        tablePreference: { control: "#asztal-csoport", error: "#hiba-asztal" },
-                        decorColor: { control: "#dekor-szin", error: "#hiba-dekor-szin" },
-                        notes: { control: "#megjegyzes", error: "#hiba-megjegyzes" },
-                        acceptedTerms: { control: "#elfogad", error: "#hiba-elfogad" }
-                    });
-                    throw new Error(result.error || "A foglalást nem sikerült rögzíteni.");
-                }
-
-                const uzenet = $("<div class='alert alert-success'></div>")
-                    .text("Köszönjük, " + nev + "! Az asztalfoglalásodat (" + datumStr + " " + idopont + ", " + valasztottLetszam + " fő, " + asztal + ") sikeresen rögzítettük. Azonosító: " + result.id + ".");
-                $("#sikeres-foglalas").append(uzenet).hide().fadeIn(350);
-            } catch (error) {
-                console.error("Foglalás beküldése sikertelen:", error);
-                const message = error.message === "Failed to fetch"
-                    ? "A szerver nem érhető el. Indítsd el a weboldalt a backend szerverrel."
-                    : error.message;
-                $("#sikeres-foglalas").append(
-                    $("<div class='alert alert-danger'></div>").text(message)
-                );
-            } finally {
-                submitButton.prop("disabled", false);
-            }
+            const uzenet = $("<div class='alert alert-success'></div>")
+                .text("Köszönjük, " + nev + "! A foglalásod: " + datumStr + " " + idopont + ", " + valasztottLetszam + " fő, " + asztal + ".");
+            $("#sikeres-foglalas").append(uzenet).hide().fadeIn(350);
         }
     });
 
@@ -354,6 +302,9 @@ $(document).ready(function () {
     // ---------------------------------------------------------
     // 7. VÉLEMÉNY ÉS ÉRTÉKELÉS VALIDÁCIÓ (pages/velemeny.html)
     // ---------------------------------------------------------
+    const velemenyekTaroloKulcs = "coffeeHouseReviews";
+    let velemenyek = [];
+
     function createReviewCard(review) {
         const likedItems = review.likedItems.length > 0
             ? review.likedItems.join(", ")
@@ -382,33 +333,63 @@ $(document).ready(function () {
         return card;
     }
 
-    async function loadReviews() {
+    function renderReviews() {
+        $("#velemenyek-lista").empty();
+        $("#btn-velemenyek-torlese").prop("disabled", velemenyek.length === 0);
+        if (velemenyek.length === 0) {
+            $("#velemenyek-lista").append(
+                $("<p class='text-muted'></p>").text("Még nem érkezett vélemény.")
+            );
+            return;
+        }
+
+        velemenyek.forEach(function (review) {
+            $("#velemenyek-lista").append(createReviewCard(review));
+        });
+    }
+
+    function loadReviews() {
         try {
-            const response = await fetch("/api/reviews");
-            const reviews = await response.json();
-            if (!response.ok) throw new Error("A vélemények betöltése nem sikerült.");
-            $("#velemenyek-hiba").addClass("d-none").text("");
-            $("#velemenyek-lista").empty();
-            if (reviews.length === 0) {
-                $("#velemenyek-lista").append(
-                    $("<p class='text-muted'></p>").text("Még nem érkezett vélemény.")
-                );
-                return;
+            const mentettVelemenyek = localStorage.getItem(velemenyekTaroloKulcs);
+            velemenyek = mentettVelemenyek ? JSON.parse(mentettVelemenyek) : [];
+            if (!Array.isArray(velemenyek)) {
+                throw new Error("A mentett vélemények formátuma érvénytelen.");
             }
-            reviews.forEach(function (review) {
-                $("#velemenyek-lista").append(createReviewCard(review));
-            });
+            $("#velemenyek-hiba").addClass("d-none").text("");
+            renderReviews();
         } catch (error) {
-            console.error("Vélemények betöltése sikertelen:", error);
+            console.error("A helyi vélemények betöltése sikertelen:", error);
             $("#velemenyek-hiba")
                 .removeClass("d-none")
-                .text("A vélemények nem tölthetők be. Indítsd el a weboldalt a backend szerverrel.");
+                .text("A mentett vélemények nem tölthetők be ebben a böngészőben.");
+            velemenyek = [];
+            renderReviews();
         }
     }
 
     if ($("#velemenyek-lista").length) loadReviews();
 
-    $("#velemeny-urlap").submit(async function (e) {
+    $("#btn-velemenyek-torlese").click(function () {
+        if (velemenyek.length === 0 || !window.confirm("Biztosan törlöd az összes véleményt?")) {
+            return;
+        }
+
+        try {
+            localStorage.removeItem(velemenyekTaroloKulcs);
+        } catch (error) {
+            console.error("A vélemények helyi törlése sikertelen:", error);
+            $("#velemenyek-hiba")
+                .removeClass("d-none")
+                .text("A véleményeket nem sikerült törölni a böngészőből.");
+            return;
+        }
+
+        velemenyek = [];
+        renderReviews();
+        $("#velemenyek-hiba").addClass("d-none").text("");
+    });
+
+    $("#velemeny-urlap").submit(function (e) {
         e.preventDefault();
         let ervenyes = true;
 
@@ -453,57 +434,39 @@ $(document).ready(function () {
             ervenyes = false;
         }
 
-        // A vélemény szerveroldali tárolása
+        // A vélemény mentése a böngésző helyi tárhelyére.
         if (ervenyes) {
             const form = this;
             const likedItems = [];
             $("input[name='tetszett']:checked").each(function () {
                 likedItems.push($(this).val());
             });
-            const submitButton = $(form).find("button[type='submit']");
-            submitButton.prop("disabled", true);
-            try {
-                const response = await fetch("/api/reviews", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        name: $("#vel-nev").val().trim(),
-                        visitDate: $("#vel-datum").val(),
-                        coffeeRating: Number($("input[name='kaveErt']:checked").val()),
-                        serviceRating: Number($("input[name='kiszolgalasErt']:checked").val()),
-                        atmosphereRating: Number($("input[name='hangulatErt']:checked").val()),
-                        recommendation: $("input[name='ajanlas']:checked").val(),
-                        likedItems: likedItems,
-                        text: $("#vel-szoveg").val().trim()
-                    })
-                });
-                const result = await response.json();
-                if (!response.ok) {
-                    showApiFieldErrors(result.fieldErrors, {
-                        visitDate: { control: "#vel-datum", error: "#hiba-vel-datum" },
-                        coffeeRating: { control: "#kave-ert-csoport", error: "#hiba-kave-ert" },
-                        serviceRating: { control: "#kiszolgalas-ert-csoport", error: "#hiba-kiszolgalas-ert" },
-                        atmosphereRating: { control: "#hangulat-ert-csoport", error: "#hiba-hangulat-ert" },
-                        recommendation: { control: "#ajanlas-csoport", error: "#hiba-ajanlas" },
-                        text: { control: "#vel-szoveg", error: "#hiba-vel-szoveg" }
-                    });
-                    throw new Error(result.error || "A véleményt nem sikerült rögzíteni.");
-                }
+            const velemeny = {
+                name: $("#vel-nev").val().trim(),
+                coffeeRating: Number($("input[name='kaveErt']:checked").val()),
+                serviceRating: Number($("input[name='kiszolgalasErt']:checked").val()),
+                atmosphereRating: Number($("input[name='hangulatErt']:checked").val()),
+                recommendation: $("input[name='ajanlas']:checked").val(),
+                likedItems: likedItems,
+                text: $("#vel-szoveg").val().trim()
+            };
+            velemenyek.unshift(velemeny);
+            renderReviews();
 
-                form.reset();
-                $("#sikeres-velemeny").empty().append(
-                    $("<div class='alert alert-success'></div>").text("Köszönjük, a véleményedet elmentettük.")
-                );
-                await loadReviews();
+            try {
+                localStorage.setItem(velemenyekTaroloKulcs, JSON.stringify(velemenyek));
+                $("#velemenyek-hiba").addClass("d-none").text("");
             } catch (error) {
-                console.error("Vélemény beküldése sikertelen:", error);
-                const message = error.message === "Failed to fetch"
-                    ? "A szerver nem érhető el. Indítsd el a weboldalt a backend szerverrel."
-                    : error.message;
-                $("#velemenyek-hiba").removeClass("d-none").text(message);
-            } finally {
-                submitButton.prop("disabled", false);
+                console.error("A vélemény helyi mentése sikertelen:", error);
+                $("#velemenyek-hiba")
+                    .removeClass("d-none")
+                    .text("A vélemény megjelent, de a böngésző nem tudta elmenteni.");
             }
+
+            form.reset();
+            $("#sikeres-velemeny").empty().append(
+                $("<div class='alert alert-success'></div>").text("Köszönjük, a véleményed megjelent az oldalon.")
+            );
         }
     });
 
