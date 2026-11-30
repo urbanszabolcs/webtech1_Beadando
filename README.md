@@ -20,10 +20,10 @@ Nyisd meg az `index.html` fájlt egy modern böngészőben, vagy szolgálj ki mi
 
 ## Űrlapok
 
-Az asztalfoglalás űrlapja a böngészőben ellenőrzi a kötelező adatokat, a nyitvatartást és az időpontot, majd a foglalás részleteivel visszajelzést jelenít meg. A foglalás nem kerül szerverre vagy tartós böngészőtárhelyre, ezért az oldal újratöltése után nem marad meg.
+Az asztalfoglalás űrlapja a böngészőben ellenőrzi a kötelező adatokat, a nyitvatartást és az időpontot. A sikeres foglalás részletei megjelennek az oldalon, és a böngésző `localStorage` tárhelyére mentődnek, így ugyanabban a böngészőben újratöltés után is megmaradnak.
 
 A véleményűrlap beküldött kártyái azonnal megjelennek a listában, és a böngésző `localStorage` tárhelyére mentődnek, így ugyanabban a böngészőben újratöltés után is láthatók. Az „Összes vélemény törlése” gomb eltávolítja az összes helyben tárolt véleményt. A vélemények sem kerülnek szerverre, más böngészőben vagy eszközön nem osztódnak meg.
 
-Az űrlapok nem küldenek e-mailes értesítést, és a weboldal működéséhez nincs szükség backend szerverre.
+Az űrlapok adatai nem kerülnek szerverre, nem osztódnak meg más böngészővel vagy eszközzel, és nem küldenek e-mailes értesítést. A weboldal működéséhez nincs szükség backend szerverre.
 
 Ez egy tesztcélú, kitalált kávéház weboldala, nem valódi vállalkozás.

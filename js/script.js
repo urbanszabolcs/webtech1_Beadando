@@ -127,6 +127,9 @@ $(document).ready(function () {
     // ---------------------------------------------------------
     // 6. ASZTALFOGLALÁS ŰRLAP & NYITVATARTÁS ELLENŐRZÉS (pages/foglalas.html)
     // ---------------------------------------------------------
+    const foglalasokTaroloKulcs = "coffeeHouseReservations";
+    let foglalasok = [];
+
     // Nyitvatartási szabályok lekérdezése egy adott YYYY-MM-DD dátumra
     function nyitvatartasAdottNapra(datumStr) {
         if (!datumStr) return null;
@@ -142,6 +145,45 @@ $(document).ready(function () {
         }
         return { nyitva: true, nyitas: "08:00", zaras: "20:00", szoveg: "Hétköznapi nyitvatartás: 08:00 – 20:00" };
     }
+
+    function createReservationMessage(reservation) {
+        return $("<div class='alert alert-success'></div>")
+            .text("Köszönjük, " + reservation.name + "! A foglalásod: " + reservation.date + " " + reservation.time + ", " + reservation.partySize + " fő, " + reservation.tablePreference + ".");
+    }
+
+    function renderReservations() {
+        $("#sikeres-foglalas").empty();
+        foglalasok.forEach(function (reservation) {
+            $("#sikeres-foglalas").append(createReservationMessage(reservation));
+        });
+    }
+
+    function loadReservations() {
+        try {
+            const mentettFoglalasok = localStorage.getItem(foglalasokTaroloKulcs);
+            const betoltottFoglalasok = mentettFoglalasok ? JSON.parse(mentettFoglalasok) : [];
+            if (!Array.isArray(betoltottFoglalasok) || betoltottFoglalasok.some(function (reservation) {
+                return !reservation ||
+                    typeof reservation.name !== "string" ||
+                    typeof reservation.date !== "string" ||
+                    typeof reservation.time !== "string" ||
+                    typeof reservation.partySize !== "number" ||
+                    typeof reservation.tablePreference !== "string";
+            })) {
+                throw new Error("A mentett foglalások formátuma érvénytelen.");
+            }
+            foglalasok = betoltottFoglalasok;
+            renderReservations();
+        } catch (error) {
+            console.error("A helyi foglalások betöltése sikertelen:", error);
+            $("#sikeres-foglalas")
+                .empty()
+                .append($("<div class='alert alert-warning'></div>").text("A mentett foglalások nem tölthetők be ebben a böngészőben."));
+            foglalasok = [];
+        }
+    }
+
+    if ($("#foglalas-urlap").length) loadReservations();
 
     // Múltbeli dátumok letiltása a dátumválasztón
     if ($("#datum").length) {
@@ -211,7 +253,6 @@ $(document).ready(function () {
         // Korábbi hibaállapotok visszaállítása
         $(".hibas-mezo").removeClass("hibas-mezo");
         $(".hiba-uzenet").text("");
-        $("#sikeres-foglalas").empty();
 
         // Név ellenőrzése (min. 3 karakter)
         if ($("#nev").val().trim().length < 3) {
@@ -279,14 +320,26 @@ $(document).ready(function () {
             ervenyes = false;
         }
 
-        // A foglalás adatai csak ezen a böngészőoldalon jelennek meg.
+        // A foglalás adatai helyben, a böngészőben tárolódnak.
         if (ervenyes) {
-            const nev = $("#nev").val().trim();
-            const valasztottLetszam = $("#letszam").val();
-            const asztal = $("input[name='asztalTipus']:checked").val();
-            const uzenet = $("<div class='alert alert-success'></div>")
-                .text("Köszönjük, " + nev + "! A foglalásod: " + datumStr + " " + idopont + ", " + valasztottLetszam + " fő, " + asztal + ".");
-            $("#sikeres-foglalas").append(uzenet).hide().fadeIn(350);
+            const foglalas = {
+                name: $("#nev").val().trim(),
+                date: datumStr,
+                time: idopont,
+                partySize: letszam,
+                tablePreference: $("input[name='asztalTipus']:checked").val()
+            };
+            foglalasok.push(foglalas);
+            renderReservations();
+
+            try {
+                localStorage.setItem(foglalasokTaroloKulcs, JSON.stringify(foglalasok));
+            } catch (error) {
+                console.error("A foglalás helyi mentése sikertelen:", error);
+                $("#sikeres-foglalas").append(
+                    $("<div class='alert alert-warning'></div>").text("A foglalás megjelent, de a böngésző nem tudta elmenteni.")
+                );
+            }
         }
     });
 
@@ -294,7 +347,7 @@ $(document).ready(function () {
     $("#foglalas-urlap").on("reset", function () {
         $(".hibas-mezo").removeClass("hibas-mezo");
         $(".hiba-uzenet").text("");
-        $("#sikeres-foglalas").empty();
+        renderReservations();
         $("#idopont").prop("disabled", false).attr("min", "08:00").attr("max", "20:00");
         $("#idopont-segitseg").text("Először válassz dátumot a nyitvatartási időhöz.");
     });
