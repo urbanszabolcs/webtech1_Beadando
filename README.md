@@ -9,7 +9,7 @@ A static, responsive showcase website for a fictional Budapest coffee house, cre
 
 ## Overview
 
-The project consists of one main page and six subpages built with HTML5, CSS3, Bootstrap 5.3.3, JavaScript, and jQuery 3.7.1. It has no Node.js backend or server-side data storage.
+The project consists of one main page and six subpages built with HTML5, CSS3, Bootstrap 5.3.3, JavaScript, and jQuery 3.7.1.
 
 The website includes a daily offer, tasting notes, a guest coupon QR code, menu cards, a product modal, a photo gallery, reservation and review forms, and opening hours. Submitted reservations and reviews are stored in browser `localStorage`.
 
