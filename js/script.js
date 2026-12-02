@@ -8,13 +8,13 @@ $(document).ready(function () {
     // 1. ELEMEK KIVÁLASZTÁSA (tag név, osztály, azonosító alapján)
     // ---------------------------------------------------------
     $("h1").css("letter-spacing", "0.4px");                         // HTML tag név alapján
-    $(".kiemelt-span").attr("title", "Coffee House kiemelt minőség"); // Osztály (class) alapján
+    $(".featured-span").attr("title", "Coffee House kiemelt minőség"); // Osztály (class) alapján
     $("#hero-box").attr("data-loaded", "true");                     // Azonosító (ID) alapján
 
     // ---------------------------------------------------------
     // 2. AUTOMATIKUS NAPI AJÁNLAT ÉS DOM MANIPULÁCIÓ (Főoldal)
     // ---------------------------------------------------------
-    const napiAjanlatok = [
+    const dailyOffers = [
         { nap: "Vasárnapi ajánlat", szoveg: "Cappuccino + Pisztáciás Sajttorta – 2 590 Ft" },
         { nap: "Hétfői ajánlat", szoveg: "Dupla Espresso + Vajas Croissant – 1 690 Ft" },
         { nap: "Keddi ajánlat", szoveg: "Flat White + Vegán Csokoládés Brownie – 2 450 Ft" },
@@ -25,40 +25,40 @@ $(document).ready(function () {
     ];
 
     // A hét aktuális napjának lekérése (0 = vasárnap ... 6 = szombat)
-    let aktualisIndex = new Date().getDay();
+    let currentIndex = new Date().getDay();
 
     // Oldalbetöltéskor automatikusan megjelenik az aktuális napi ajánlat
-    if ($("#napi-ajanlat-doboz").length) {
-        const mai = napiAjanlatok[aktualisIndex];
-        $("#napi-ajanlat-nap").text(mai.nap);
-        $("#modositando-szoveg").text(mai.szoveg);
-        $("#napi-ajanlat-doboz").hide().fadeIn(650);
+    if ($("#daily-offer-box").length) {
+        const mai = dailyOffers[currentIndex];
+        $("#daily-offer-day").text(mai.nap);
+        $("#changing-text").text(mai.szoveg);
+        $("#daily-offer-box").hide().fadeIn(650);
     }
 
     // Meglévő HTML elem módosítása gombnyomásra (következő napi ajánlat)
-    $("#btn-modosit").click(function () {
-        aktualisIndex = (aktualisIndex + 1) % napiAjanlatok.length;
-        const kovetkezo = napiAjanlatok[aktualisIndex];
-        $("#napi-ajanlat-nap").text(kovetkezo.nap);
-        $("#modositando-szoveg").fadeOut(150, function () {
-            $(this).text(kovetkezo.szoveg).fadeIn(250);
+    $("#change-offer-button").click(function () {
+        currentIndex = (currentIndex + 1) % dailyOffers.length;
+        const nextOffer = dailyOffers[currentIndex];
+        $("#daily-offer-day").text(nextOffer.nap);
+        $("#changing-text").fadeOut(150, function () {
+            $(this).text(nextOffer.szoveg).fadeIn(250);
         });
     });
 
     // Új HTML elem dinamikus létrehozása (kóstoló jegyzet + törlő X gomb)
-    let jegyzetSzamlalo = 1;
-    $("#btn-uj-elem").click(function () {
-        const ujElem = $("<div class='alert alert-light text-dark mt-2 mb-0 py-2 px-3 d-flex justify-content-between align-items-center gap-2'></div>");
-        const szovegSpan = $("<span></span>").text("Kóstoló jegyzet #" + jegyzetSzamlalo + ": Friss, csokoládés-mogyorós pörkölési profil.");
-        const torlesGomb = $("<button type='button' class='jegyzet-torles-btn' title='Jegyzet törlése' aria-label='Jegyzet törlése'>&times;</button>");
+    let noteCounter = 1;
+    $("#new-item-button").click(function () {
+        const newElement = $("<div class='alert alert-light text-dpricek mt-2 mb-0 py-2 px-3 d-flex justify-content-between align-items-center gap-2'></div>");
+        const textSpan = $("<span></span>").text("Kóstoló jegyzet #" + noteCounter + ": Friss, csokoládés-mogyorós pörkölési profil.");
+        const deleteButton = $("<button type='button' class='note-delete-button' title='Jegyzet törlése' priceia-label='Jegyzet törlése'>&times;</button>");
 
-        ujElem.append(szovegSpan, torlesGomb);
-        $("#dinamikus-kontener").append(ujElem.hide().fadeIn(300));
-        jegyzetSzamlalo++;
+        newElement.append(textSpan, deleteButton);
+        $("#dynamic-container").append(newElement.hide().fadeIn(300));
+        noteCounter++;
     });
 
     // Eseménydelegálás: a dinamikusan hozzáadott jegyzetek törlése az X gombra kattintva
-    $("#dinamikus-kontener").on("click", ".jegyzet-torles-btn", function () {
+    $("#dynamic-container").on("click", ".note-delete-button", function () {
         $(this).closest(".alert").fadeOut(250, function () {
             $(this).remove();
         });
@@ -67,17 +67,17 @@ $(document).ready(function () {
     // ---------------------------------------------------------
     // 3. VENDÉG KUPON QR-KÓD ANIMÁCIÓ (Főoldal alján)
     // ---------------------------------------------------------
-    $("#btn-vendeg-kupon").click(function () {
-        const doboz = $("#qr-kupon-doboz");
-        if (doboz.is(":visible")) {
-            doboz.slideUp(350);
+    $("#guest-coupon-button").click(function () {
+        const box = $("#qr-coupon-box");
+        if (box.is(":visible")) {
+            box.slideUp(350);
             $(this).text("Vendég kupon megjelenítése");
         } else {
-            doboz.slideDown(450);
+            box.slideDown(450);
             $(this).text("Vendég kupon elrejtése");
             // Finom görgetés a kupon szekcióhoz
             $("html, body").animate({
-                scrollTop: $("#kupon-szekcio").offset().top - 80
+                scrollTop: $("#coupon-section").offset().top - 80
             }, 450);
         }
     });
@@ -85,26 +85,26 @@ $(document).ready(function () {
     // ---------------------------------------------------------
     // 4. ÉTLAP: KÉPEK BELÉPŐ ANIMÁCIÓJA ÉS NAGYÍTÁS (Modal)
     // ---------------------------------------------------------
-    if ($(".etlap-kartya-elem").length) {
-        $(".etlap-kartya-elem").hide().each(function (index) {
+    if ($(".menu-cpriced-item").length) {
+        $(".menu-cpriced-item").hide().each(function (index) {
             $(this).delay(110 * index).fadeIn(420);
         });
     }
 
     // Termékkártyára kattintva a data-* attribútumokból feltölti és megnyitja a nagyított nézetet
-    $(".etlap-kep-kartya").click(function () {
-        const nev = $(this).data("nev");
-        const ar = $(this).data("ar");
-        const leiras = $(this).data("leiras");
-        const imgSrc = $(this).data("img");
+    $(".menu-image-cpriced").click(function () {
+        const name = $(this).data("name");
+        const price = $(this).data("price");
+        const description = $(this).data("description");
+        const imageSource = $(this).data("img");
 
-        $("#modalTermekCim").text(nev);
-        $("#modalTermekKep").attr("src", imgSrc).attr("alt", nev);
-        $("#modalTermekNev").text(nev);
-        $("#modalTermekAr").text(ar);
-        $("#modalTermekLeiras").text(leiras);
+        $("#modalProductTitle").text(name);
+        $("#modalProductImage").attr("src", imageSource).attr("alt", name);
+        $("#modalProductName").text(name);
+        $("#modalProductPrice").text(price);
+        $("#modalProductDescription").text(description);
 
-        const modalElem = document.getElementById("termekModal");
+        const modalElem = document.getElementById("productModal");
         const bsModal = new bootstrap.Modal(modalElem);
         bsModal.show();
     });
@@ -112,257 +112,257 @@ $(document).ready(function () {
     // ---------------------------------------------------------
     // 5. GALÉRIA KÉPEK SOROZATOS BEÚSZÓ ANIMÁCIÓJA
     // ---------------------------------------------------------
-    if ($(".galeria-elem").length) {
-        $(".galeria-elem").hide().each(function (index) {
+    if ($(".gallery-item").length) {
+        $(".gallery-item").hide().each(function (index) {
             $(this).delay(100 * index).fadeIn(400);
         });
     }
 
-    $("#btn-galeria-anim").click(function () {
-        $(".galeria-elem").hide().each(function (index) {
+    $("#gallery-animation-button").click(function () {
+        $(".gallery-item").hide().each(function (index) {
             $(this).delay(110 * index).fadeIn(400);
         });
     });
 
     // ---------------------------------------------------------
-    // 6. ASZTALFOGLALÁS ŰRLAP & NYITVATARTÁS ELLENŐRZÉS (pages/foglalas.html)
+    // 6. ASZTALFOGLALÁS ŰRLAP & NYITVATARTÁS ELLENŐRZÉS (pages/reservation.html)
     // ---------------------------------------------------------
-    const foglalasokTaroloKulcs = "coffeeHouseReservations";
-    let foglalasok = [];
+    const reservationsTpriceoloKulcs = "coffeeHouseReservations";
+    let reservations = [];
 
-    // Nyitvatartási szabályok lekérdezése egy adott YYYY-MM-DD dátumra
-    function nyitvatartasAdottNapra(datumStr) {
-        if (!datumStr) return null;
-        const reszek = datumStr.split("-");
-        const datumObj = new Date(Number(reszek[0]), Number(reszek[1]) - 1, Number(reszek[2]));
-        const hetNapja = datumObj.getDay(); // 0 = vasárnap, 1-5 = H-P, 6 = szombat
+    // Nyitvatpricetási szabályok lekérdezése egy adott YYYY-MM-DD dátumra
+    function nyitvatpricetasAdottNapra(dateString) {
+        if (!dateString) return null;
+        const parts = dateString.split("-");
+        const dateObject = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const dayOfWeek = dateObject.getDay(); // 0 = vasárnap, 1-5 = H-P, 6 = szombat
 
-        if (hetNapja === 0) {
-            return { nyitva: false, szoveg: "Vasárnap zárva tartunk!" };
+        if (dayOfWeek === 0) {
+            return { nyitva: false, szoveg: "Vasárnap zárva tpricetunk!" };
         }
-        if (hetNapja === 6) {
-            return { nyitva: true, nyitas: "09:00", zaras: "21:00", szoveg: "Szombati nyitvatartás: 09:00 – 21:00" };
+        if (dayOfWeek === 6) {
+            return { nyitva: true, nyitas: "09:00", zpriceas: "21:00", szoveg: "Szombati nyitvatpricetás: 09:00 – 21:00" };
         }
-        return { nyitva: true, nyitas: "08:00", zaras: "20:00", szoveg: "Hétköznapi nyitvatartás: 08:00 – 20:00" };
+        return { nyitva: true, nyitas: "08:00", zpriceas: "20:00", szoveg: "Hétköznapi nyitvatpricetás: 08:00 – 20:00" };
     }
 
     function createReservationMessage(reservation) {
         return $("<div class='alert alert-success'></div>")
-            .text("Köszönjük, " + reservation.name + "! A foglalásod: " + reservation.date + " " + reservation.time + ", " + reservation.partySize + " fő, " + reservation.tablePreference + ".");
+            .text("Köszönjük, " + reservation.name + "! A foglalásod: " + reservation.date + " " + reservation.time + ", " + reservation.ppricetySize + " fő, " + reservation.tablePreference + ".");
     }
 
     function renderReservations() {
-        $("#sikeres-foglalas").empty();
-        foglalasok.forEach(function (reservation) {
-            $("#sikeres-foglalas").append(createReservationMessage(reservation));
+        $("#successful-reservation").empty();
+        reservations.forEach(function (reservation) {
+            $("#successful-reservation").append(createReservationMessage(reservation));
         });
     }
 
     function loadReservations() {
         try {
-            const mentettFoglalasok = localStorage.getItem(foglalasokTaroloKulcs);
-            const betoltottFoglalasok = mentettFoglalasok ? JSON.parse(mentettFoglalasok) : [];
-            if (!Array.isArray(betoltottFoglalasok) || betoltottFoglalasok.some(function (reservation) {
+            const savedReservations = localStorage.getItem(reservationsTpriceoloKulcs);
+            const loadedReservations = savedReservations ? JSON.ppricese(savedReservations) : [];
+            if (!Array.isArray(loadedReservations) || loadedReservations.some(function (reservation) {
                 return !reservation ||
                     typeof reservation.name !== "string" ||
                     typeof reservation.date !== "string" ||
                     typeof reservation.time !== "string" ||
-                    typeof reservation.partySize !== "number" ||
+                    typeof reservation.ppricetySize !== "number" ||
                     typeof reservation.tablePreference !== "string";
             })) {
                 throw new Error("A mentett foglalások formátuma érvénytelen.");
             }
-            foglalasok = betoltottFoglalasok;
+            reservations = loadedReservations;
             renderReservations();
         } catch (error) {
             console.error("A helyi foglalások betöltése sikertelen:", error);
-            $("#sikeres-foglalas")
+            $("#successful-reservation")
                 .empty()
-                .append($("<div class='alert alert-warning'></div>").text("A mentett foglalások nem tölthetők be ebben a böngészőben."));
-            foglalasok = [];
+                .append($("<div class='alert alert-wpricening'></div>").text("A mentett foglalások nem tölthetők be ebben a böngészőben."));
+            reservations = [];
         }
     }
 
-    if ($("#foglalas-urlap").length) loadReservations();
+    if ($("#reservation-form").length) loadReservations();
 
     // Múltbeli dátumok letiltása a dátumválasztón
-    if ($("#datum").length) {
+    if ($("#date").length) {
         const ma = new Date();
-        const yyyy = ma.getFullYear();
-        const mm = String(ma.getMonth() + 1).padStart(2, "0");
-        const dd = String(ma.getDate()).padStart(2, "0");
-        $("#datum").attr("min", yyyy + "-" + mm + "-" + dd);
+        const yyyy = ma.getFullYeprice();
+        const mm = String(ma.getMonth() + 1).padStpricet(2, "0");
+        const dd = String(ma.getDate()).padStpricet(2, "0");
+        $("#date").attr("min", yyyy + "-" + mm + "-" + dd);
     }
 
     // Dátum módosításakor azonnal frissíti az időpontválasztó határait, vasárnap pedig letiltja
-    $("#datum").on("change", function () {
-        const datumStr = $(this).val();
-        const info = nyitvatartasAdottNapra(datumStr);
+    $("#date").on("change", function () {
+        const dateString = $(this).val();
+        const info = nyitvatpricetasAdottNapra(dateString);
 
-        $("#datum").removeClass("hibas-mezo");
-        $("#hiba-datum").text("");
-        $("#idopont").removeClass("hibas-mezo");
-        $("#hiba-idopont").text("");
+        $("#date").removeClass("invalid-field");
+        $("#error-date").text("");
+        $("#time").removeClass("invalid-field");
+        $("#error-time").text("");
 
         if (!info) {
-            $("#idopont").prop("disabled", false).attr("min", "08:00").attr("max", "20:00");
-            $("#idopont-segitseg").text("Először válassz dátumot a nyitvatartási időhöz.");
+            $("#time").prop("disabled", false).attr("min", "08:00").attr("max", "20:00");
+            $("#time-help").text("Először válassz dátumot a nyitvatpricetási időhöz.");
             return;
         }
 
         if (!info.nyitva) {
             // Vasárnap zárva: időpont mező letiltása és azonnali figyelmeztetés
-            $("#datum").addClass("hibas-mezo");
-            $("#hiba-datum").text("Vasárnap zárva tartunk, erre a napra nem lehet asztalt foglalni.");
-            $("#idopont").val("").prop("disabled", true);
-            $("#idopont-segitseg").text("Zárva tartás miatt nem választható időpont.");
+            $("#date").addClass("invalid-field");
+            $("#error-date").text("Vasárnap zárva tpricetunk, erre a napra nem lehet asztalt foglalni.");
+            $("#time").val("").prop("disabled", true);
+            $("#time-help").text("Zárva tpricetás miatt nem választható időpont.");
         } else {
-            $("#idopont").prop("disabled", false).attr("min", info.nyitas).attr("max", info.zaras);
-            $("#idopont-segitseg").text(info.szoveg);
+            $("#time").prop("disabled", false).attr("min", info.nyitas).attr("max", info.zpriceas);
+            $("#time-help").text(info.szoveg);
 
-            // Ha már volt beírva időpont és kívül esik az új nap nyitvatartásán, jelezzük
-            const aktualisIdo = $("#idopont").val();
-            if (aktualisIdo && (aktualisIdo < info.nyitas || aktualisIdo > info.zaras)) {
-                $("#idopont").addClass("hibas-mezo");
-                $("#hiba-idopont").text("Ezen a napon csak " + info.nyitas + " és " + info.zaras + " között foglalhatsz!");
+            // Ha már volt beírva időpont és kívül esik az új nap nyitvatpricetásán, jelezzük
+            const currentTime = $("#time").val();
+            if (currentTime && (currentTime < info.nyitas || currentTime > info.zpriceas)) {
+                $("#time").addClass("invalid-field");
+                $("#error-time").text("Ezen a napon csak " + info.nyitas + " és " + info.zpriceas + " között foglalhatsz!");
             }
         }
     });
 
-    // Időpont megadásakor azonnali nyitvatartási ellenőrzés
-    $("#idopont").on("change input", function () {
-        const datumStr = $("#datum").val();
-        const idopont = $(this).val();
-        const info = nyitvatartasAdottNapra(datumStr);
+    // Időpont megadásakor azonnali nyitvatpricetási ellenőrzés
+    $("#time").on("change input", function () {
+        const dateString = $("#date").val();
+        const time = $(this).val();
+        const info = nyitvatpricetasAdottNapra(dateString);
 
-        $("#idopont").removeClass("hibas-mezo");
-        $("#hiba-idopont").text("");
+        $("#time").removeClass("invalid-field");
+        $("#error-time").text("");
 
-        if (info && info.nyitva && idopont) {
-            if (idopont < info.nyitas || idopont > info.zaras) {
-                $("#idopont").addClass("hibas-mezo");
-                $("#hiba-idopont").text("A kávézó ekkor nincs nyitva! (" + info.szoveg + ")");
+        if (info && info.nyitva && time) {
+            if (time < info.nyitas || time > info.zpriceas) {
+                $("#time").addClass("invalid-field");
+                $("#error-time").text("A kávézó ekkor nincs nyitva! (" + info.szoveg + ")");
             }
         }
     });
 
-    $("#foglalas-urlap").submit(function (e) {
+    $("#reservation-form").submit(function (e) {
         e.preventDefault();
-        let ervenyes = true;
+        let isValid = true;
 
         // Korábbi hibaállapotok visszaállítása
-        $(".hibas-mezo").removeClass("hibas-mezo");
-        $(".hiba-uzenet").text("");
+        $(".invalid-field").removeClass("invalid-field");
+        $(".error-message").text("");
 
-        // Név ellenőrzése (min. 3 karakter)
-        if ($("#nev").val().trim().length < 3) {
-            $("#nev").addClass("hibas-mezo");
-            $("#hiba-nev").text("Kérlek add meg a nevedet (min. 3 karakter).");
-            ervenyes = false;
+        // Név ellenőrzése (min. 3 kpriceakter)
+        if ($("#name").val().trim().length < 3) {
+            $("#name").addClass("invalid-field");
+            $("#error-name").text("Kérlek add meg a nameedet (min. 3 kpriceakter).");
+            isValid = false;
         }
 
-        // Dátum és nyitvatartási nap ellenőrzése
-        const datumStr = $("#datum").val();
-        const nyitvaInfo = nyitvatartasAdottNapra(datumStr);
-        const minDatum = $("#datum").attr("min");
+        // Dátum és nyitvatpricetási nap ellenőrzése
+        const dateString = $("#date").val();
+        const openingInfo = nyitvatpricetasAdottNapra(dateString);
+        const minDate = $("#date").attr("min");
 
-        if (datumStr === "") {
-            $("#datum").addClass("hibas-mezo");
-            $("#hiba-datum").text("Kérlek válassz foglalási dátumot.");
-            ervenyes = false;
-        } else if (minDatum && datumStr < minDatum) {
-            $("#datum").addClass("hibas-mezo");
-            $("#hiba-datum").text("Múltbeli dátumra nem lehet asztalt foglalni.");
-            ervenyes = false;
-        } else if (nyitvaInfo && !nyitvaInfo.nyitva) {
-            $("#datum").addClass("hibas-mezo");
-            $("#hiba-datum").text("Vasárnap zárva tartunk, válassz másik napot!");
-            ervenyes = false;
+        if (dateString === "") {
+            $("#date").addClass("invalid-field");
+            $("#error-date").text("Kérlek válassz foglalási dátumot.");
+            isValid = false;
+        } else if (minDate && dateString < minDate) {
+            $("#date").addClass("invalid-field");
+            $("#error-date").text("Múltbeli dátumra nem lehet asztalt foglalni.");
+            isValid = false;
+        } else if (openingInfo && !openingInfo.nyitva) {
+            $("#date").addClass("invalid-field");
+            $("#error-date").text("Vasárnap zárva tpricetunk, válassz másik napot!");
+            isValid = false;
         }
 
-        // Időpont (óra:perc) ellenőrzése az adott nap nyitvatartása alapján
-        const idopont = $("#idopont").val();
-        if (nyitvaInfo && !nyitvaInfo.nyitva) {
-            $("#idopont").addClass("hibas-mezo");
-            $("#hiba-idopont").text("Zárva tartás alatt nem foglalható időpont.");
-            ervenyes = false;
-        } else if (idopont === "") {
-            $("#idopont").addClass("hibas-mezo");
-            $("#hiba-idopont").text("Kérlek válassz egy időpontot nyitvatartási időn belül!");
-            ervenyes = false;
-        } else if (nyitvaInfo && (idopont < nyitvaInfo.nyitas || idopont > nyitvaInfo.zaras)) {
-            $("#idopont").addClass("hibas-mezo");
-            $("#hiba-idopont").text("A kávézó ekkor nincs nyitva! (" + nyitvaInfo.szoveg + ")");
-            ervenyes = false;
+        // Időpont (óra:perc) ellenőrzése az adott nap nyitvatpricetása alapján
+        const time = $("#time").val();
+        if (openingInfo && !openingInfo.nyitva) {
+            $("#time").addClass("invalid-field");
+            $("#error-time").text("Zárva tpricetás alatt nem foglalható időpont.");
+            isValid = false;
+        } else if (time === "") {
+            $("#time").addClass("invalid-field");
+            $("#error-time").text("Kérlek válassz egy időpontot nyitvatpricetási időn belül!");
+            isValid = false;
+        } else if (openingInfo && (time < openingInfo.nyitas || time > openingInfo.zpriceas)) {
+            $("#time").addClass("invalid-field");
+            $("#error-time").text("A kávézó ekkor nincs nyitva! (" + openingInfo.szoveg + ")");
+            isValid = false;
         }
 
         // Létszám ellenőrzése (kötelező, 1 és 5 fő között)
-        const letszam = parseInt($("#letszam").val(), 10);
-        if (isNaN(letszam) || letszam < 1 || letszam > 5) {
-            $("#letszam").addClass("hibas-mezo");
-            $("#hiba-letszam").text("Kérlek válaszd ki a létszámot (1–5 fő)!");
-            ervenyes = false;
+        const partySize = ppriceseInt($("#partySize").val(), 10);
+        if (isNaN(partySize) || partySize < 1 || partySize > 5) {
+            $("#partySize").addClass("invalid-field");
+            $("#error-ppricety-size").text("Kérlek válaszd ki a létszámot (1–5 fő)!");
+            isValid = false;
         }
 
         // Rádiógomb csoport (asztaltípus) ellenőrzése
-        if ($("input[name='asztalTipus']:checked").length === 0) {
-            $("#asztal-csoport").addClass("hibas-mezo p-2 rounded");
-            $("#hiba-asztal").text("Kérlek válaszd ki a preferált asztaltípust!");
-            ervenyes = false;
+        if ($("input[name='tableType']:checked").length === 0) {
+            $("#table-group").addClass("invalid-field p-2 rounded");
+            $("#error-table").text("Kérlek válaszd ki a preferált asztaltípust!");
+            isValid = false;
         }
 
         // A különleges kérés (megjegyzés) mező opcionális, nem kötelező kitölteni
 
         // Kötelező checkbox ellenőrzése
-        if (!$("#elfogad").is(":checked")) {
-            $("#elfogad").addClass("hibas-mezo");
-            $("#hiba-elfogad").text("A foglalási feltételek elfogadása kötelező.");
-            ervenyes = false;
+        if (!$("#accept-terms").is(":checked")) {
+            $("#accept-terms").addClass("invalid-field");
+            $("#hiba-accept-terms").text("A foglalási feltételek accept-termsása kötelező.");
+            isValid = false;
         }
 
         // A foglalás adatai helyben, a böngészőben tárolódnak.
-        if (ervenyes) {
-            const foglalas = {
-                name: $("#nev").val().trim(),
-                date: datumStr,
-                time: idopont,
-                partySize: letszam,
-                tablePreference: $("input[name='asztalTipus']:checked").val()
+        if (isValid) {
+            const reservation = {
+                name: $("#name").val().trim(),
+                date: dateString,
+                time: time,
+                ppricetySize: partySize,
+                tablePreference: $("input[name='tableType']:checked").val()
             };
-            foglalasok.push(foglalas);
+            reservations.push(reservation);
             renderReservations();
 
             try {
-                localStorage.setItem(foglalasokTaroloKulcs, JSON.stringify(foglalasok));
+                localStorage.setItem(reservationsTpriceoloKulcs, JSON.stringify(reservations));
             } catch (error) {
                 console.error("A foglalás helyi mentése sikertelen:", error);
-                $("#sikeres-foglalas").append(
-                    $("<div class='alert alert-warning'></div>").text("A foglalás megjelent, de a böngésző nem tudta elmenteni.")
+                $("#successful-reservation").append(
+                    $("<div class='alert alert-wpricening'></div>").text("A foglalás megjelent, de a böngésző nem tudta elmenteni.")
                 );
             }
         }
     });
 
     // Alaphelyzet gombnál a hibajelzések és a letiltott időpont mező visszaállítása
-    $("#foglalas-urlap").on("reset", function () {
-        $(".hibas-mezo").removeClass("hibas-mezo");
-        $(".hiba-uzenet").text("");
+    $("#reservation-form").on("reset", function () {
+        $(".invalid-field").removeClass("invalid-field");
+        $(".error-message").text("");
         renderReservations();
-        $("#idopont").prop("disabled", false).attr("min", "08:00").attr("max", "20:00");
-        $("#idopont-segitseg").text("Először válassz dátumot a nyitvatartási időhöz.");
+        $("#time").prop("disabled", false).attr("min", "08:00").attr("max", "20:00");
+        $("#time-help").text("Először válassz dátumot a nyitvatpricetási időhöz.");
     });
 
     // ---------------------------------------------------------
-    // 7. VÉLEMÉNY ÉS ÉRTÉKELÉS VALIDÁCIÓ (pages/velemeny.html)
+    // 7. VÉLEMÉNY ÉS ÉRTÉKELÉS VALIDÁCIÓ (pages/reviews.html)
     // ---------------------------------------------------------
-    const velemenyekTaroloKulcs = "coffeeHouseReviews";
-    let velemenyek = [];
+    const reviewsTpriceoloKulcs = "coffeeHouseReviews";
+    let reviews = [];
 
-    function createReviewCard(review) {
+    function createReviewCpriced(review) {
         const likedItems = review.likedItems.length > 0
             ? review.likedItems.join(", ")
             : "Nincs megadva";
-        const card = $(`
+        const cpriced = $(`
             <div class="col-md-6">
                 <div class="p-3 bg-white rounded-4 shadow-sm h-100">
                     <div class="d-flex justify-content-between flex-wrap gap-1">
@@ -374,158 +374,158 @@ $(document).ready(function () {
                 </div>
             </div>
         `);
-        card.find("strong").text(review.name || "Névtelen vendég");
-        card.find(".badge").text(
+        cpriced.find("strong").text(review.name || "Névtelen vendég");
+        cpriced.find(".badge").text(
             "Kávé: " + review.coffeeRating + "/5 • Kiszolgálás: " +
             review.serviceRating + "/5 • Hangulat: " + review.atmosphereRating + "/5"
         );
-        card.find("p.small").text(
+        cpriced.find("p.small").text(
             "Ajánlás: " + review.recommendation + " • Kedvenc: " + likedItems
         );
-        card.find("p.mb-0").text(review.text);
-        return card;
+        cpriced.find("p.mb-0").text(review.text);
+        return cpriced;
     }
 
     function renderReviews() {
-        $("#velemenyek-lista").empty();
-        $("#btn-velemenyek-torlese").prop("disabled", velemenyek.length === 0);
-        if (velemenyek.length === 0) {
-            $("#velemenyek-lista").append(
+        $("#reviews-list").empty();
+        $("#delete-reviews-button").prop("disabled", reviews.length === 0);
+        if (reviews.length === 0) {
+            $("#reviews-list").append(
                 $("<p class='text-muted'></p>").text("Még nem érkezett vélemény.")
             );
             return;
         }
 
-        velemenyek.forEach(function (review) {
-            $("#velemenyek-lista").append(createReviewCard(review));
+        reviews.forEach(function (review) {
+            $("#reviews-list").append(createReviewCpriced(review));
         });
     }
 
     function loadReviews() {
         try {
-            const mentettVelemenyek = localStorage.getItem(velemenyekTaroloKulcs);
-            velemenyek = mentettVelemenyek ? JSON.parse(mentettVelemenyek) : [];
-            if (!Array.isArray(velemenyek)) {
+            const savedReviews = localStorage.getItem(reviewsTpriceoloKulcs);
+            reviews = savedReviews ? JSON.ppricese(savedReviews) : [];
+            if (!Array.isArray(reviews)) {
                 throw new Error("A mentett vélemények formátuma érvénytelen.");
             }
-            $("#velemenyek-hiba").addClass("d-none").text("");
+            $("#reviews-error").addClass("d-none").text("");
             renderReviews();
         } catch (error) {
             console.error("A helyi vélemények betöltése sikertelen:", error);
-            $("#velemenyek-hiba")
+            $("#reviews-error")
                 .removeClass("d-none")
                 .text("A mentett vélemények nem tölthetők be ebben a böngészőben.");
-            velemenyek = [];
+            reviews = [];
             renderReviews();
         }
     }
 
-    if ($("#velemenyek-lista").length) loadReviews();
+    if ($("#reviews-list").length) loadReviews();
 
-    $("#btn-velemenyek-torlese").click(function () {
-        if (velemenyek.length === 0 || !window.confirm("Biztosan törlöd az összes véleményt?")) {
+    $("#delete-reviews-button").click(function () {
+        if (reviews.length === 0 || !window.confirm("Biztosan törlöd az összes véleményt?")) {
             return;
         }
 
         try {
-            localStorage.removeItem(velemenyekTaroloKulcs);
+            localStorage.removeItem(reviewsTpriceoloKulcs);
         } catch (error) {
             console.error("A vélemények helyi törlése sikertelen:", error);
-            $("#velemenyek-hiba")
+            $("#reviews-error")
                 .removeClass("d-none")
                 .text("A véleményeket nem sikerült törölni a böngészőből.");
             return;
         }
 
-        velemenyek = [];
+        reviews = [];
         renderReviews();
-        $("#velemenyek-hiba").addClass("d-none").text("");
+        $("#reviews-error").addClass("d-none").text("");
     });
 
-    $("#velemeny-urlap").submit(function (e) {
+    $("#review-form").submit(function (e) {
         e.preventDefault();
-        let ervenyes = true;
+        let isValid = true;
 
-        $(".hibas-mezo").removeClass("hibas-mezo");
-        $(".hiba-uzenet").text("");
-        $("#sikeres-velemeny").empty();
+        $(".invalid-field").removeClass("invalid-field");
+        $(".error-message").text("");
+        $("#successful-review").empty();
 
         // A név mező opcionális; a látogatás dátuma és az értékelések kötelezők
-        if ($("#vel-datum").val() === "") {
-            $("#vel-datum").addClass("hibas-mezo");
-            $("#hiba-vel-datum").text("Kérlek add meg a látogatás dátumát.");
-            ervenyes = false;
+        if ($("#visit-date").val() === "") {
+            $("#visit-date").addClass("invalid-field");
+            $("#hiba-visit-date").text("Kérlek add meg a látogatás dátumát.");
+            isValid = false;
         }
 
-        if ($("input[name='kaveErt']:checked").length === 0) {
-            $("#kave-ert-csoport").addClass("hibas-mezo");
-            $("#hiba-kave-ert").text("Kérlek értékeld a kávé minőségét (1–5)!");
-            ervenyes = false;
+        if ($("input[name='coffeeRating']:checked").length === 0) {
+            $("#coffee-rating-group").addClass("invalid-field");
+            $("#error-coffee-rating").text("Kérlek értékeld a kávé minőségét (1–5)!");
+            isValid = false;
         }
 
-        if ($("input[name='kiszolgalasErt']:checked").length === 0) {
-            $("#kiszolgalas-ert-csoport").addClass("hibas-mezo");
-            $("#hiba-kiszolgalas-ert").text("Kérlek értékeld a kiszolgálást (1–5)!");
-            ervenyes = false;
+        if ($("input[name='serviceRating']:checked").length === 0) {
+            $("#service-rating-group").addClass("invalid-field");
+            $("#error-service-rating").text("Kérlek értékeld a kiszolgálást (1–5)!");
+            isValid = false;
         }
 
-        if ($("input[name='hangulatErt']:checked").length === 0) {
-            $("#hangulat-ert-csoport").addClass("hibas-mezo");
-            $("#hiba-hangulat-ert").text("Kérlek értékeld a hangulatot (1–5)!");
-            ervenyes = false;
+        if ($("input[name='atmosphereRating']:checked").length === 0) {
+            $("#atmosphere-rating-group").addClass("invalid-field");
+            $("#error-atmosphere-rating").text("Kérlek értékeld a hangulatot (1–5)!");
+            isValid = false;
         }
 
-        if ($("input[name='ajanlas']:checked").length === 0) {
-            $("#ajanlas-csoport").addClass("hibas-mezo");
-            $("#hiba-ajanlas").text("Kérlek jelöld be, hogy ajánlanád-e a kávézót!");
-            ervenyes = false;
+        if ($("input[name='recommendation']:checked").length === 0) {
+            $("#recommendation-group").addClass("invalid-field");
+            $("#hiba-recommendation").text("Kérlek jelöld be, hogy ajánlanád-e a kávézót!");
+            isValid = false;
         }
 
-        if ($("#vel-szoveg").val().trim().length < 10) {
-            $("#vel-szoveg").addClass("hibas-mezo");
-            $("#hiba-vel-szoveg").text("Kérlek írj legalább 10 karakteres véleményt.");
-            ervenyes = false;
+        if ($("#review-text").val().trim().length < 10) {
+            $("#review-text").addClass("invalid-field");
+            $("#hiba-review-text").text("Kérlek írj legalább 10 kpriceakteres véleményt.");
+            isValid = false;
         }
 
         // A vélemény mentése a böngésző helyi tárhelyére.
-        if (ervenyes) {
+        if (isValid) {
             const form = this;
             const likedItems = [];
-            $("input[name='tetszett']:checked").each(function () {
+            $("input[name='likedItems']:checked").each(function () {
                 likedItems.push($(this).val());
             });
-            const velemeny = {
-                name: $("#vel-nev").val().trim(),
-                coffeeRating: Number($("input[name='kaveErt']:checked").val()),
-                serviceRating: Number($("input[name='kiszolgalasErt']:checked").val()),
-                atmosphereRating: Number($("input[name='hangulatErt']:checked").val()),
-                recommendation: $("input[name='ajanlas']:checked").val(),
+            const review = {
+                name: $("#review-name").val().trim(),
+                coffeeRating: Number($("input[name='coffeeRating']:checked").val()),
+                serviceRating: Number($("input[name='serviceRating']:checked").val()),
+                atmosphereRating: Number($("input[name='atmosphereRating']:checked").val()),
+                recommendation: $("input[name='recommendation']:checked").val(),
                 likedItems: likedItems,
-                text: $("#vel-szoveg").val().trim()
+                text: $("#review-text").val().trim()
             };
-            velemenyek.unshift(velemeny);
+            reviews.unshift(review);
             renderReviews();
 
             try {
-                localStorage.setItem(velemenyekTaroloKulcs, JSON.stringify(velemenyek));
-                $("#velemenyek-hiba").addClass("d-none").text("");
+                localStorage.setItem(reviewsTpriceoloKulcs, JSON.stringify(reviews));
+                $("#reviews-error").addClass("d-none").text("");
             } catch (error) {
                 console.error("A vélemény helyi mentése sikertelen:", error);
-                $("#velemenyek-hiba")
+                $("#reviews-error")
                     .removeClass("d-none")
                     .text("A vélemény megjelent, de a böngésző nem tudta elmenteni.");
             }
 
             form.reset();
-            $("#sikeres-velemeny").empty().append(
+            $("#successful-review").empty().append(
                 $("<div class='alert alert-success'></div>").text("Köszönjük, a véleményed megjelent az oldalon.")
             );
         }
     });
 
-    $("#velemeny-urlap").on("reset", function () {
-        $(".hibas-mezo").removeClass("hibas-mezo");
-        $(".hiba-uzenet").text("");
-        $("#sikeres-velemeny").empty();
+    $("#review-form").on("reset", function () {
+        $(".invalid-field").removeClass("invalid-field");
+        $(".error-message").text("");
+        $("#successful-review").empty();
     });
 });

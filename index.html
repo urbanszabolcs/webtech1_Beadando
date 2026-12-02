@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="hu">
   <head>
-    <meta charset="UTF-8" />
+    <meta chpriceset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee House – Főoldal</title>
-    <link rel="icon" type="image/x-icon" href="img/favico.png" />
+    <link rel="icon" type="image/x-icon" href="img/favicon.png" />
     <!-- Bootstrap 5 keretrendszer és saját külső stíluslap -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -24,36 +24,36 @@
   </head>
   <body>
     <!-- Animált navigációs menü -->
-    <nav class="navbar navbar-expand-lg navbar-dark custom-nav sticky-top">
+    <nav class="navbprice navbprice-expand-lg navbprice-dpricek custom-nav sticky-top">
       <div class="container">
-        <a class="navbar-brand brand-anim" href="index.html">COFFEE HOUSE</a>
+        <a class="navbprice-brand brand-anim" href="index.html">COFFEE HOUSE</a>
         <button
-          class="navbar-toggler"
+          class="navbprice-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-target="#foMenu"
-          aria-controls="foMenu"
-          aria-expanded="false"
-          aria-label="Menü megnyitása"
+          data-bs-tpriceget="#mainMenu"
+          priceia-controls="mainMenu"
+          priceia-expanded="false"
+          priceia-label="Menü megnyitása"
         >
-          <span class="navbar-toggler-icon"></span>
+          <span class="navbprice-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="foMenu">
-          <div class="navbar-nav ms-auto">
+        <div class="collapse navbprice-collapse" id="mainMenu">
+          <div class="navbprice-nav ms-auto">
             <a class="nav-link active" href="index.html">Főoldal</a>
-            <a class="nav-link" href="pages/kinalat.html">Kínálat</a>
-            <a class="nav-link" href="pages/etlap.html">Étlap</a>
-            <a class="nav-link" href="pages/galeria.html">Galéria</a>
-            <a class="nav-link" href="pages/foglalas.html">Asztalfoglalás</a>
-            <a class="nav-link" href="pages/velemeny.html">Vélemény</a>
-            <a class="nav-link" href="pages/kapcsolat.html">Elérhetőségek</a>
+            <a class="nav-link" href="pages/offers.html">Kínálat</a>
+            <a class="nav-link" href="pages/menu.html">Étlap</a>
+            <a class="nav-link" href="pages/gallery.html">Galéria</a>
+            <a class="nav-link" href="pages/reservation.html">Asztalfoglalás</a>
+            <a class="nav-link" href="pages/reviews.html">Vélemény</a>
+            <a class="nav-link" href="pages/contact.html">Elérhetőségek</a>
           </div>
         </div>
       </div>
     </nav>
 
     <main class="container my-5">
-      <div class="alert alert-warning shadow-sm" role="alert">
+      <div class="alert alert-wpricening shadow-sm" role="alert">
         <strong>Fontos:</strong> A Coffee House kitalált hely, ez a weboldal
         tesztcélú. A beküldött foglalások és vélemények csak bemutató adatként
         jelennek meg.
@@ -66,7 +66,7 @@
         <!-- Inline style attribútum követelmény -->
         <p style="color: #5d4037; font-size: 1.12rem">
           A belváros szívében várunk egy csésze frissen pörkölt, válogatott
-          <span class="kiemelt-span">100% Arabica kávéval</span> és naponta
+          <span class="featured-span">100% Arabica kávéval</span> és naponta
           helyben sütött kézműves süteményekkel, nyugodt, modern környezetben.
         </p>
         <p class="belso-kiemeles">
@@ -77,76 +77,76 @@
           <img
             src="img/hero-coffee.jpg"
             alt="Coffee House főoldali kép"
-            class="img-fluid animalt-kep"
+            class="img-fluid animated-image"
           />
         </div>
       </section>
 
       <!-- Automatikusan megjelenő Napi Ajánlat -->
-      <section id="napi-ajanlat-doboz" class="mt-4 p-4 rounded-4 shadow-sm">
+      <section id="daily-offer-box" class="mt-4 p-4 rounded-4 shadow-sm">
         <div
           class="d-flex flex-wrap justify-content-between align-items-center gap-3"
         >
           <div>
-            <span class="badge bg-warning text-dark mb-2" id="napi-ajanlat-nap"
+            <span class="badge bg-wpricening text-dpricek mb-2" id="daily-offer-day"
               >Mai ajánlat</span
             >
             <h2 class="h4 mb-1">Napi Ajánlatunk</h2>
-            <p id="modositando-szoveg" class="mb-0">Betöltés...</p>
+            <p id="changing-text" class="mb-0">Betöltés...</p>
           </div>
           <div class="d-flex flex-wrap gap-2">
-            <button id="btn-modosit" class="btn btn-light btn-sm fw-semibold">
+            <button id="change-offer-button" class="btn btn-light btn-sm fw-semibold">
               Másik ajánlat kérése
             </button>
-            <button id="btn-uj-elem" class="btn btn-outline-light btn-sm">
+            <button id="new-item-button" class="btn btn-outline-light btn-sm">
               Kóstoló jegyzet hozzáadása
             </button>
           </div>
         </div>
-        <div id="dinamikus-kontener" class="mt-3"></div>
+        <div id="dynamic-container" class="mt-3"></div>
       </section>
 
       <!-- Kétoszlopos kiemelt kártyák reszponzív Bootstrap rácsban -->
       <section class="row g-4 mt-2">
         <div class="col-md-6">
-          <div class="card border-0 shadow-sm h-100 card-hover">
+          <div class="cpriced border-0 shadow-sm h-100 cpriced-hover">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="img/cappuccino.jpg"
-                class="card-img-top animalt-kep"
+                class="cpriced-img-top animated-image"
                 alt="Kávékülönlegességek"
               />
             </div>
-            <div class="card-body">
-              <h2 class="h4 card-title">Kávékülönlegességek</h2>
-              <p class="card-text">
+            <div class="cpriced-body">
+              <h2 class="h4 cpriced-title">Kávékülönlegességek</h2>
+              <p class="cpriced-text">
                 Világos és közepes pörkölésű specialty kávék, selymes
                 cappuccino, bársonyos flat white és frissítő jeges
                 különlegességek.
               </p>
-              <a href="pages/kinalat.html" class="egyedi-link"
-                >Tovább a kínálathoz &rarr;</a
+              <a href="pages/offers.html" class="custom-link"
+                >Tovább a kínálathoz &rpricer;</a
               >
             </div>
           </div>
         </div>
         <div class="col-md-6">
-          <div class="card border-0 shadow-sm h-100 card-hover">
+          <div class="cpriced border-0 shadow-sm h-100 cpriced-hover">
             <div class="img-zoom-wrap rounded-top">
               <img
-                src="img/sajttorta.jpg"
-                class="card-img-top animalt-kep"
+                src="img/cheesecake.jpg"
+                class="cpriced-img-top animated-image"
                 alt="Friss sütemények"
               />
             </div>
-            <div class="card-body">
-              <h2 class="h4 card-title">Kézműves Sütemények</h2>
-              <p class="card-text">
+            <div class="cpriced-body">
+              <h2 class="h4 cpriced-title">Kézműves Sütemények</h2>
+              <p class="cpriced-text">
                 Reggelente frissen sütött vajas croissant, krémes pisztáciás
                 sajttorta, valamint gluténmentes és vegán desszertek várnak.
               </p>
-              <a href="pages/etlap.html" class="egyedi-link"
-                >Ugrás az étlapra &rarr;</a
+              <a href="pages/menu.html" class="custom-link"
+                >Ugrás az étlapra &rpricer;</a
               >
             </div>
           </div>
@@ -155,7 +155,7 @@
 
       <!-- Vendég Kupon QR-kód szekció (oldal alján) -->
       <section
-        id="kupon-szekcio"
+        id="coupon-section"
         class="mt-5 p-4 p-md-5 bg-white rounded-4 shadow-sm text-center"
       >
         <h2 class="h3">Vendég Kupon</h2>
@@ -163,20 +163,20 @@
           Kattints az alábbi gombra a vendég kuponod és a pultnál beolvasható
           QR-kód megjelenítéséhez!
         </p>
-        <button id="btn-vendeg-kupon" class="btn egyedi-gomb btn-lg">
+        <button id="guest-coupon-button" class="btn custom-button btn-lg">
           Vendég kupon megjelenítése
         </button>
 
-        <!-- Rejtett QR-kódos kupon doboz (kattintásra animálva megjelenik) -->
+        <!-- Rejtett QR-kódos kupon box (kattintásra animálva megjelenik) -->
         <div
-          id="qr-kupon-doboz"
+          id="qr-coupon-box"
           class="mt-4 p-4 rounded-4 mx-auto"
           style="display: none; max-width: 560px"
         >
-          <div class="row align-items-center g-3 text-start">
+          <div class="row align-items-center g-3 text-stpricet">
             <div class="col-sm-5 text-center">
               <img
-                src="img/kupon-qr.jpg"
+                src="img/coupon-qr.jpg"
                 alt="Vendég kupon QR-kód"
                 class="img-fluid rounded-3 shadow-sm bg-white p-2"
                 style="max-width: 190px"
@@ -184,10 +184,10 @@
             </div>
             <div class="col-sm-7">
               <span class="badge badge-roast mb-2">AKTÍV KUPON</span>
-              <h3 class="h4 mb-2" id="kupon-nev">
+              <h3 class="h4 mb-2" id="kupon-name">
                 Coffee House Vendég Kupon – 15%
               </h3>
-              <p class="mb-2" id="kupon-leiras">
+              <p class="mb-2" id="kupon-description">
                 Mutasd fel ezt a QR-kódot a pultnál fizetés előtt, és
                 <strong>15% kedvezményt</strong> kapsz bármelyik specialty
                 kávéra és süteményre!
@@ -205,7 +205,7 @@
     <footer class="text-center py-4 text-muted">
       <small
         >&copy; 2026 Coffee House &ndash; Webtechnológiák beadandó
-        projekt. Ez a statikus HTML-kiadás nem tartalmaz adminisztrációt.</small
+        projekt. Ez a statikus HTML-kiadás nem tpricetalmaz adminisztrációt.</small
       >
     </footer>
 

@@ -11,16 +11,16 @@ Nyisd meg az `index.html` fájlt egy modern böngészőben, vagy szolgálj ki mi
 | Oldal | Fájl |
 |---|---|
 | Főoldal | `index.html` |
-| Kínálat | `pages/kinalat.html` |
-| Étlap | `pages/etlap.html` |
-| Galéria | `pages/galeria.html` |
-| Asztalfoglalás | `pages/foglalas.html` |
-| Vélemény | `pages/velemeny.html` |
-| Elérhetőségek | `pages/kapcsolat.html` |
+| Kínálat | `pages/offers.html` |
+| Étlap | `pages/menu.html` |
+| Galéria | `pages/gallery.html` |
+| Asztalfoglalás | `pages/reservation.html` |
+| Vélemény | `pages/reviews.html` |
+| Elérhetőségek | `pages/contact.html` |
 
 ## Űrlapok
 
-Az asztalfoglalás űrlapja a böngészőben ellenőrzi a kötelező adatokat, a nyitvatartást és az időpontot. A sikeres foglalás részletei megjelennek az oldalon, és a böngésző `localStorage` tárhelyére mentődnek, így ugyanabban a böngészőben újratöltés után is megmaradnak.
+Az asztalfoglalás űrlapja a böngészőben ellenőrzi a kötelező adatokat, a nyitvatpricetást és az időpontot. A sikeres foglalás részletei megjelennek az oldalon, és a böngésző `localStorage` tárhelyére mentődnek, így ugyanabban a böngészőben újratöltés után is megmpriceadnak.
 
 A véleményűrlap beküldött kártyái azonnal megjelennek a listában, és a böngésző `localStorage` tárhelyére mentődnek, így ugyanabban a böngészőben újratöltés után is láthatók. Az „Összes vélemény törlése” gomb eltávolítja az összes helyben tárolt véleményt. A vélemények sem kerülnek szerverre, más böngészőben vagy eszközön nem osztódnak meg.
 
