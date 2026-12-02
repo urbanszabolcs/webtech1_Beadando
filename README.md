@@ -131,4 +131,14 @@ The subpages use `../` to reach the shared CSS, JavaScript, and image files. Sha
 - Checked reservation validation for past dates, Sundays, and opening hours
 - Checked review validation and browser storage
 
+## Development History
+
+I committed earlier experimental Node.js work before completing the final static implementation. The final project is intentionally static and does not require Node.js or a server-side backend.
+
+## AI Usage Disclosure
+
+I used AI minimally during development, mainly to quickly translate file, HTML attribute, CSS class, and JavaScript variable names from Hungarian to English and to clean up documentation formatting.
+
+I reviewed, tested, and integrated the changes. The final implementation is my submitted work.
+
 This is a test project for a fictional coffee house. It does not send form data to a server or provide email notifications.
