@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu">
   <head>
-    <meta chpriceset="UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee House – Főoldal</title>
     <link rel="icon" type="image/x-icon" href="img/favicon.png" />
@@ -24,22 +24,22 @@
   </head>
   <body>
     <!-- Animált navigációs menü -->
-    <nav class="navbprice navbprice-expand-lg navbprice-dpricek custom-nav sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-nav sticky-top">
       <div class="container">
-        <a class="navbprice-brand brand-anim" href="index.html">COFFEE HOUSE</a>
+        <a class="navbar-brand brand-anim" href="index.html">COFFEE HOUSE</a>
         <button
-          class="navbprice-toggler"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-tpriceget="#mainMenu"
-          priceia-controls="mainMenu"
-          priceia-expanded="false"
-          priceia-label="Menü megnyitása"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-expanded="false"
+          aria-label="Menü megnyitása"
         >
-          <span class="navbprice-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbprice-collapse" id="mainMenu">
-          <div class="navbprice-nav ms-auto">
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div class="navbar-nav ms-auto">
             <a class="nav-link active" href="index.html">Főoldal</a>
             <a class="nav-link" href="pages/offers.html">Kínálat</a>
             <a class="nav-link" href="pages/menu.html">Étlap</a>
@@ -53,7 +53,7 @@
     </nav>
 
     <main class="container my-5">
-      <div class="alert alert-wpricening shadow-sm" role="alert">
+      <div class="alert alert-warning shadow-sm" role="alert">
         <strong>Fontos:</strong> A Coffee House kitalált hely, ez a weboldal
         tesztcélú. A beküldött foglalások és vélemények csak bemutató adatként
         jelennek meg.
@@ -88,7 +88,7 @@
           class="d-flex flex-wrap justify-content-between align-items-center gap-3"
         >
           <div>
-            <span class="badge bg-wpricening text-dpricek mb-2" id="daily-offer-day"
+            <span class="badge bg-warning text-dark mb-2" id="daily-offer-day"
               >Mai ajánlat</span
             >
             <h2 class="h4 mb-1">Napi Ajánlatunk</h2>
@@ -109,17 +109,17 @@
       <!-- Kétoszlopos kiemelt kártyák reszponzív Bootstrap rácsban -->
       <section class="row g-4 mt-2">
         <div class="col-md-6">
-          <div class="cpriced border-0 shadow-sm h-100 cpriced-hover">
+          <div class="card border-0 shadow-sm h-100 card-hover">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="img/cappuccino.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Kávékülönlegességek"
               />
             </div>
-            <div class="cpriced-body">
-              <h2 class="h4 cpriced-title">Kávékülönlegességek</h2>
-              <p class="cpriced-text">
+            <div class="card-body">
+              <h2 class="h4 card-title">Kávékülönlegességek</h2>
+              <p class="card-text">
                 Világos és közepes pörkölésű specialty kávék, selymes
                 cappuccino, bársonyos flat white és frissítő jeges
                 különlegességek.
@@ -131,17 +131,17 @@
           </div>
         </div>
         <div class="col-md-6">
-          <div class="cpriced border-0 shadow-sm h-100 cpriced-hover">
+          <div class="card border-0 shadow-sm h-100 card-hover">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="img/cheesecake.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Friss sütemények"
               />
             </div>
-            <div class="cpriced-body">
-              <h2 class="h4 cpriced-title">Kézműves Sütemények</h2>
-              <p class="cpriced-text">
+            <div class="card-body">
+              <h2 class="h4 card-title">Kézműves Sütemények</h2>
+              <p class="card-text">
                 Reggelente frissen sütött vajas croissant, krémes pisztáciás
                 sajttorta, valamint gluténmentes és vegán desszertek várnak.
               </p>
@@ -173,7 +173,7 @@
           class="mt-4 p-4 rounded-4 mx-auto"
           style="display: none; max-width: 560px"
         >
-          <div class="row align-items-center g-3 text-stpricet">
+          <div class="row align-items-center g-3 text-start">
             <div class="col-sm-5 text-center">
               <img
                 src="img/coupon-qr.jpg"
@@ -205,7 +205,7 @@
     <footer class="text-center py-4 text-muted">
       <small
         >&copy; 2026 Coffee House &ndash; Webtechnológiák beadandó
-        projekt. Ez a statikus HTML-kiadás nem tpricetalmaz adminisztrációt.</small
+        projekt. Ez a statikus HTML-kiadás nem tartalmaz adminisztrációt.</small
       >
     </footer>
 

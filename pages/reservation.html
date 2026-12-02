@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu">
   <head>
-    <meta chpriceset="UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee House – Asztalfoglalás</title>
     <link rel="icon" type="image/x-icon" href="../img/favicon.png" />
@@ -15,22 +15,22 @@
   </head>
   <body>
     <!-- Animált navigációs menü -->
-    <nav class="navbprice navbprice-expand-lg navbprice-dpricek custom-nav sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-nav sticky-top">
       <div class="container">
-        <a class="navbprice-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
+        <a class="navbar-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
         <button
-          class="navbprice-toggler"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-tpriceget="#mainMenu"
-          priceia-controls="mainMenu"
-          priceia-expanded="false"
-          priceia-label="Menü megnyitása"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-expanded="false"
+          aria-label="Menü megnyitása"
         >
-          <span class="navbprice-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbprice-collapse" id="mainMenu">
-          <div class="navbprice-nav ms-auto">
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div class="navbar-nav ms-auto">
             <a class="nav-link" href="../index.html">Főoldal</a>
             <a class="nav-link" href="offers.html">Kínálat</a>
             <a class="nav-link" href="menu.html">Étlap</a>
@@ -54,19 +54,19 @@
           >
           oldalra.
         </p>
-        <!-- Nyitvatpricetási tájékoztató (ehhez igazodik az automatikus időpont-ellenőrzés) -->
+        <!-- Nyitvatartási tájékoztató (ehhez igazodik az automatikus időpont-ellenőrzés) -->
         <div class="alert opening-hours-info mb-4" role="alert">
-          <strong>Nyitvatpricetás &amp; foglalható időpontok:</strong>
+          <strong>Nyitvatartás &amp; foglalható időpontok:</strong>
           Hétfő–Péntek: <strong>08:00 – 20:00</strong> &bull; Szombat:
           <strong>09:00 – 21:00</strong> &bull; Vasárnap:
-          <strong>Zárva</strong> (zárva tpricetás alatt nem foglalható asztal).
+          <strong>Zárva</strong> (zárva tartás alatt nem foglalható asztal).
         </div>
 
         <!-- Asztalfoglalási űrlap: novalidate tiltja a böngésző alapértelmezett validációját, helyette a jQuery ellenőrzi -->
         <form id="reservation-form" class="mt-4" novalidate>
           <!-- Egysoros szövegmező -->
           <div class="mb-3">
-            <label for="name" class="form-label">Vendég namee:</label>
+            <label for="name" class="form-label">Vendég neve:</label>
             <input
               type="text"
               id="name"
@@ -95,7 +95,7 @@
                 max="20:00"
               />
               <small class="text-muted" id="time-help"
-                >Először válassz dátumot a nyitvatpricetási időhöz.</small
+                >Először válassz dátumot a nyitvatartási időhöz.</small
               >
               <div class="error-message" id="error-time"></div>
             </div>
@@ -112,7 +112,7 @@
               <option value="4">4 fő</option>
               <option value="5">5 fő</option>
             </select>
-            <div class="error-message" id="error-ppricety-size"></div>
+            <div class="error-message" id="error-party-size"></div>
           </div>
 
           <!-- Radio gombok: Asztal típusa -->
@@ -136,10 +136,10 @@
                 type="radio"
                 name="tableType"
                 id="table2"
-                value="Csendes spriceok"
+                value="Csendes sarok"
               />
               <label class="form-check-label" for="table2"
-                >Csendes spriceok</label
+                >Csendes sarok</label
               >
             </div>
             <div class="form-check form-check-inline">
@@ -166,7 +166,7 @@
               class="form-control form-control-color"
               value="#6d4c41"
             />
-            <div class="error-message" id="hiba-decoration-color"></div>
+            <div class="error-message" id="error-decoration-color"></div>
           </div>
 
           <!-- Többsoros szövegmező (opcionális) -->
@@ -174,13 +174,13 @@
             <label for="special-request" class="form-label"
               >Különleges kérés (opcionális – pl. allergia, babaülés):</label
             >
-            <textpriceea
+            <textarea
               id="special-request"
               rows="3"
               class="form-control"
               placeholder="Ha van különleges kérésed, itt jelezheted (nem kötelező)..."
-            ></textpriceea>
-            <div class="error-message" id="hiba-special-request"></div>
+            ></textarea>
+            <div class="error-message" id="error-special-request"></div>
           </div>
 
           <!-- Checkbox -->
@@ -189,14 +189,14 @@
             <label class="form-check-label" for="accept-terms"
               >Elfogadom a foglalási és adatkezelési feltételeket</label
             >
-            <div class="error-message" id="hiba-accept-terms"></div>
+            <div class="error-message" id="error-accept-terms"></div>
           </div>
 
           <!-- Gombok -->
           <button type="submit" class="btn custom-button me-2">
             Asztal lefoglalása
           </button>
-          <button type="reset" class="btn btn-secondpricey">Alaphelyzet</button>
+          <button type="reset" class="btn btn-secondary">Alaphelyzet</button>
         </form>
 
         <div id="successful-reservation" class="mt-4"></div>

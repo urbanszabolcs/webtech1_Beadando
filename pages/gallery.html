@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu">
   <head>
-    <meta chpriceset="UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee House – Galéria</title>
     <link rel="icon" type="image/x-icon" href="../img/favicon.png" />
@@ -15,22 +15,22 @@
   </head>
   <body>
     <!-- Animált navigációs menü -->
-    <nav class="navbprice navbprice-expand-lg navbprice-dpricek custom-nav sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-nav sticky-top">
       <div class="container">
-        <a class="navbprice-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
+        <a class="navbar-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
         <button
-          class="navbprice-toggler"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-tpriceget="#mainMenu"
-          priceia-controls="mainMenu"
-          priceia-expanded="false"
-          priceia-label="Menü megnyitása"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-expanded="false"
+          aria-label="Menü megnyitása"
         >
-          <span class="navbprice-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbprice-collapse" id="mainMenu">
-          <div class="navbprice-nav ms-auto">
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div class="navbar-nav ms-auto">
             <a class="nav-link" href="../index.html">Főoldal</a>
             <a class="nav-link" href="offers.html">Kínálat</a>
             <a class="nav-link" href="menu.html">Étlap</a>
@@ -48,7 +48,7 @@
         <h1>Kávéházi Galéria</h1>
         <p class="mb-3">
           Tekints be a Coffee House mindennapjaiba! Hangulatos belső tereink, a
-          pult mögötti precíz bpriceista munka és a frissen sült finomságok mind
+          pult mögötti precíz barista munka és a frissen sült finomságok mind
           hozzájárulnak a tökéletes kávéházi élményhez.
         </p>
       </div>
@@ -56,50 +56,50 @@
       <!-- Reszponzív 3 oszlopos képgaléria (egységes 4:3 képvágással és zoom animációval) -->
       <div class="row g-4" id="gallery-grid">
         <div class="col-md-4 gallery-item">
-          <div class="cpriced border-0 shadow-sm cpriced-hover h-100">
+          <div class="card border-0 shadow-sm card-hover h-100">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/cafe1.jpg"
-                class="cpriced-img-top animated-image"
-                alt="Világos kávézótér ablak melletti munkaspriceokkal"
+                class="card-img-top animated-image"
+                alt="Világos kávézótér ablak melletti munkasarokkal"
               />
             </div>
-            <div class="cpriced-body">
-              <p class="cpriced-text mb-0">
-                Világos, bpriceátságos belső tér ablak melletti munkahellyel és
+            <div class="card-body">
+              <p class="card-text mb-0">
+                Világos, barátságos belső tér ablak melletti munkahellyel és
                 kényelmes asztalokkal.
               </p>
             </div>
           </div>
         </div>
         <div class="col-md-4 gallery-item">
-          <div class="cpriced border-0 shadow-sm cpriced-hover h-100">
+          <div class="card border-0 shadow-sm card-hover h-100">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/cafe2.jpg"
-                class="cpriced-img-top animated-image"
-                alt="Fényfüzéres rusztikus esti spriceok"
+                class="card-img-top animated-image"
+                alt="Fényfüzéres rusztikus esti sarok"
               />
             </div>
-            <div class="cpriced-body">
-              <p class="cpriced-text mb-0">
-                Meghitt, fényfüzéres esti spriceok rusztikus bútorokkal és meleg
+            <div class="card-body">
+              <p class="card-text mb-0">
+                Meghitt, fényfüzéres esti sarok rusztikus bútorokkal és meleg
                 hangulattal.
               </p>
             </div>
           </div>
         </div>
         <div class="col-md-4 gallery-item">
-          <div class="cpriced border-0 shadow-sm cpriced-hover h-100">
+          <div class="card border-0 shadow-sm card-hover h-100">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/cafe3.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Napfényes tér hatalmas ablakokkal"
               />
             </div>
-            <div class="cpriced-body">
-              <p class="cpriced-text mb-0">
+            <div class="card-body">
+              <p class="card-text mb-0">
                 Napfényes, tágas tér hatalmas ablakokkal a nyugodt reggelikhez
                 és beszélgetésekhez.
               </p>
@@ -107,16 +107,16 @@
           </div>
         </div>
         <div class="col-md-4 gallery-item">
-          <div class="cpriced border-0 shadow-sm cpriced-hover h-100">
+          <div class="card border-0 shadow-sm card-hover h-100">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/cafe4.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Indusztriális belső tér téglafalakkal"
               />
             </div>
-            <div class="cpriced-body">
-              <p class="cpriced-text mb-0">
+            <div class="card-body">
+              <p class="card-text mb-0">
                 Indusztriális stílusú belső tér téglafalakkal és meleg fényű
                 függőlámpákkal.
               </p>
@@ -124,33 +124,33 @@
           </div>
         </div>
         <div class="col-md-4 gallery-item">
-          <div class="cpriced border-0 shadow-sm cpriced-hover h-100">
+          <div class="card border-0 shadow-sm card-hover h-100">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/cafe5.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Bpriceista pult és süteményes vitrin"
               />
             </div>
-            <div class="cpriced-body">
-              <p class="cpriced-text mb-0">
-                A bpriceista pult frissen főzött kávékkal és a reggeli süteményes
+            <div class="card-body">
+              <p class="card-text mb-0">
+                A barista pult frissen főzött kávékkal és a reggeli süteményes
                 vitrinnel.
               </p>
             </div>
           </div>
         </div>
         <div class="col-md-4 gallery-item">
-          <div class="cpriced border-0 shadow-sm cpriced-hover h-100">
+          <div class="card border-0 shadow-sm card-hover h-100">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/cafe6.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Modern kiszolgálópult fényfüzérekkel"
               />
             </div>
-            <div class="cpriced-body">
-              <p class="cpriced-text mb-0">
+            <div class="card-body">
+              <p class="card-text mb-0">
                 Modern, fényfüzérekkel díszített kiszolgálópult és bőséges
                 italkínálat.
               </p>

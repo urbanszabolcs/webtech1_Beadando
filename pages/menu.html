@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu">
   <head>
-    <meta chpriceset="UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee House – Étlap</title>
     <link rel="icon" type="image/x-icon" href="../img/favicon.png" />
@@ -15,22 +15,22 @@
   </head>
   <body>
     <!-- Animált navigációs menü -->
-    <nav class="navbprice navbprice-expand-lg navbprice-dpricek custom-nav sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-nav sticky-top">
       <div class="container">
-        <a class="navbprice-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
+        <a class="navbar-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
         <button
-          class="navbprice-toggler"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-tpriceget="#mainMenu"
-          priceia-controls="mainMenu"
-          priceia-expanded="false"
-          priceia-label="Menü megnyitása"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-expanded="false"
+          aria-label="Menü megnyitása"
         >
-          <span class="navbprice-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbprice-collapse" id="mainMenu">
-          <div class="navbprice-nav ms-auto">
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div class="navbar-nav ms-auto">
             <a class="nav-link" href="../index.html">Főoldal</a>
             <a class="nav-link" href="offers.html">Kínálat</a>
             <a class="nav-link active" href="menu.html">Étlap</a>
@@ -56,9 +56,9 @@
       <!-- 1. Kattintható termékképek: a data-* attribútumokból töltődik fel a nagyító Modal -->
       <section id="menu-images-section" class="mb-5">
         <div class="row g-4">
-          <div class="col-sm-6 col-lg-4 menu-cpriced-item">
+          <div class="col-sm-6 col-lg-4 menu-card-item">
             <div
-              class="cpriced border-0 shadow-sm menu-image-cpriced h-100"
+              class="card border-0 shadow-sm menu-image-card h-100"
               data-name="Espresso"
               data-price="890 Ft"
               data-description="30 ml – Intenzív, gazdag crema, 100% Arabica."
@@ -67,20 +67,20 @@
               <div class="img-zoom-wrap rounded-top">
                 <img
                   src="../img/espresso.jpg"
-                  class="cpriced-img-top animated-image"
+                  class="card-img-top animated-image"
                   alt="Espresso"
                 />
               </div>
-              <div class="cpriced-body text-center">
+              <div class="card-body text-center">
                 <h2 class="h5 mb-1">Espresso</h2>
                 <span class="price-badge">890 Ft</span>
               </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-lg-4 menu-cpriced-item">
+          <div class="col-sm-6 col-lg-4 menu-card-item">
             <div
-              class="cpriced border-0 shadow-sm menu-image-cpriced h-100"
+              class="card border-0 shadow-sm menu-image-card h-100"
               data-name="Cappuccino"
               data-price="1 190 Ft"
               data-description="180 ml – Selymes tejhab és friss espresso hpricemóniája."
@@ -89,20 +89,20 @@
               <div class="img-zoom-wrap rounded-top">
                 <img
                   src="../img/cappuccino.jpg"
-                  class="cpriced-img-top animated-image"
+                  class="card-img-top animated-image"
                   alt="Cappuccino"
                 />
               </div>
-              <div class="cpriced-body text-center">
+              <div class="card-body text-center">
                 <h2 class="h5 mb-1">Cappuccino</h2>
                 <span class="price-badge">1 190 Ft</span>
               </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-lg-4 menu-cpriced-item">
+          <div class="col-sm-6 col-lg-4 menu-card-item">
             <div
-              class="cpriced border-0 shadow-sm menu-image-cpriced h-100"
+              class="card border-0 shadow-sm menu-image-card h-100"
               data-name="Flat White"
               data-price="1 290 Ft"
               data-description="160 ml – Dupla ristretto finom mikrohabbal."
@@ -111,20 +111,20 @@
               <div class="img-zoom-wrap rounded-top">
                 <img
                   src="../img/flatwhite.jpg"
-                  class="cpriced-img-top animated-image"
+                  class="card-img-top animated-image"
                   alt="Flat White"
                 />
               </div>
-              <div class="cpriced-body text-center">
+              <div class="card-body text-center">
                 <h2 class="h5 mb-1">Flat White</h2>
                 <span class="price-badge">1 290 Ft</span>
               </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-lg-4 menu-cpriced-item">
+          <div class="col-sm-6 col-lg-4 menu-card-item">
             <div
-              class="cpriced border-0 shadow-sm menu-image-cpriced h-100"
+              class="card border-0 shadow-sm menu-image-card h-100"
               data-name="Cold Brew Tonic"
               data-price="1 450 Ft"
               data-description="300 ml – 16 órán át áztatott hideg kávé prémium tonikkal."
@@ -133,20 +133,20 @@
               <div class="img-zoom-wrap rounded-top">
                 <img
                   src="../img/coldbrew.jpg"
-                  class="cpriced-img-top animated-image"
+                  class="card-img-top animated-image"
                   alt="Cold Brew Tonic"
                 />
               </div>
-              <div class="cpriced-body text-center">
+              <div class="card-body text-center">
                 <h2 class="h5 mb-1">Cold Brew Tonic</h2>
                 <span class="price-badge">1 450 Ft</span>
               </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-lg-4 menu-cpriced-item">
+          <div class="col-sm-6 col-lg-4 menu-card-item">
             <div
-              class="cpriced border-0 shadow-sm menu-image-cpriced h-100"
+              class="card border-0 shadow-sm menu-image-card h-100"
               data-name="Vajas Croissant"
               data-price="950 Ft"
               data-description="1 db – Reggelente frissen sütött, ropogós francia croissant."
@@ -155,20 +155,20 @@
               <div class="img-zoom-wrap rounded-top">
                 <img
                   src="../img/croissant.jpg"
-                  class="cpriced-img-top animated-image"
+                  class="card-img-top animated-image"
                   alt="Vajas Croissant"
                 />
               </div>
-              <div class="cpriced-body text-center">
+              <div class="card-body text-center">
                 <h2 class="h5 mb-1">Vajas Croissant</h2>
                 <span class="price-badge">950 Ft</span>
               </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-lg-4 menu-cpriced-item">
+          <div class="col-sm-6 col-lg-4 menu-card-item">
             <div
-              class="cpriced border-0 shadow-sm menu-image-cpriced h-100"
+              class="card border-0 shadow-sm menu-image-card h-100"
               data-name="Pisztáciás Sajttorta"
               data-price="1 690 Ft"
               data-description="1 szelet – Krémes sajttorta pörkölt pisztáciakrémmel."
@@ -177,20 +177,20 @@
               <div class="img-zoom-wrap rounded-top">
                 <img
                   src="../img/cheesecake.jpg"
-                  class="cpriced-img-top animated-image"
+                  class="card-img-top animated-image"
                   alt="Pisztáciás Sajttorta"
                 />
               </div>
-              <div class="cpriced-body text-center">
+              <div class="card-body text-center">
                 <h2 class="h5 mb-1">Pisztáciás Sajttorta</h2>
                 <span class="price-badge">1 690 Ft</span>
               </div>
             </div>
           </div>
 
-          <div class="col-sm-6 col-lg-4 menu-cpriced-item">
+          <div class="col-sm-6 col-lg-4 menu-card-item">
             <div
-              class="cpriced border-0 shadow-sm menu-image-cpriced h-100"
+              class="card border-0 shadow-sm menu-image-card h-100"
               data-name="Csokoládés Brownie"
               data-price="1 390 Ft"
               data-description="1 szelet – Étcsokoládés."
@@ -199,11 +199,11 @@
               <div class="img-zoom-wrap rounded-top">
                 <img
                   src="../img/brownie.jpg"
-                  class="cpriced-img-top animated-image"
+                  class="card-img-top animated-image"
                   alt="Brownie"
                 />
               </div>
-              <div class="cpriced-body text-center">
+              <div class="card-body text-center">
                 <h2 class="h5 mb-1">Csokoládés Brownie</h2>
                 <span class="price-badge">1 390 Ft</span>
               </div>
@@ -220,7 +220,7 @@
             <thead>
               <tr>
                 <th>#</th>
-                <th>Termék namee</th>
+                <th>Termék neve</th>
                 <th>Kategória</th>
                 <th>Kiszerelés</th>
                 <th>Allergének</th>
@@ -295,8 +295,8 @@
       class="modal fade"
       id="productModal"
       tabindex="-1"
-      priceia-labelledby="modalProductName"
-      priceia-hidden="true"
+      aria-labelledby="modalProductName"
+      aria-hidden="true"
     >
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 rounded-4 overflow-hidden">
@@ -306,7 +306,7 @@
               type="button"
               class="btn-close btn-close-white"
               data-bs-dismiss="modal"
-              priceia-label="Bezárás"
+              aria-label="Bezárás"
             ></button>
           </div>
           <div class="modal-body text-center p-4 bg-white">

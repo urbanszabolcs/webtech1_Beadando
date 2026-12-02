@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu">
   <head>
-    <meta chpriceset="UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee House – Vélemény és Értékelés</title>
     <link rel="icon" type="image/x-icon" href="../img/favicon.png" />
@@ -15,22 +15,22 @@
   </head>
   <body>
     <!-- Animált navigációs menü -->
-    <nav class="navbprice navbprice-expand-lg navbprice-dpricek custom-nav sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-nav sticky-top">
       <div class="container">
-        <a class="navbprice-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
+        <a class="navbar-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
         <button
-          class="navbprice-toggler"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-tpriceget="#mainMenu"
-          priceia-controls="mainMenu"
-          priceia-expanded="false"
-          priceia-label="Menü megnyitása"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-expanded="false"
+          aria-label="Menü megnyitása"
         >
-          <span class="navbprice-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbprice-collapse" id="mainMenu">
-          <div class="navbprice-nav ms-auto">
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div class="navbar-nav ms-auto">
             <a class="nav-link" href="../index.html">Főoldal</a>
             <a class="nav-link" href="offers.html">Kínálat</a>
             <a class="nav-link" href="menu.html">Étlap</a>
@@ -52,13 +52,13 @@
           megjelenik az oldal alján.
         </p>
 
-        <!-- Több szempontú értékelési űrlap (opcionális név, több radio csoport, checkboxok, textpriceea) -->
+        <!-- Több szempontú értékelési űrlap (opcionális név, több radio csoport, checkboxok, textarea) -->
         <form id="review-form" class="mt-4" novalidate>
           <!-- Egysoros szövegmező -->
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <label for="review-name" class="form-label"
-                >Neved / Becenameed (opcionális):</label
+                >Neved / Beceneved (opcionális):</label
               >
               <input
                 type="text"
@@ -72,7 +72,7 @@
                 >Látogatás dátuma:</label
               >
               <input type="date" id="visit-date" class="form-control" />
-              <div class="error-message" id="hiba-visit-date"></div>
+              <div class="error-message" id="error-visit-date"></div>
             </div>
           </div>
 
@@ -140,7 +140,7 @@
             id="service-rating-group"
           >
             <label class="form-label fw-semibold d-block"
-              >2. Kiszolgálás és bpriceisták kedvessége:</label
+              >2. Kiszolgálás és baristák kedvessége:</label
             >
             <div class="form-check form-check-inline">
               <input
@@ -290,7 +290,7 @@
               />
               <label class="form-check-label" for="ajanl-nem">Nem</label>
             </div>
-            <div class="error-message" id="hiba-recommendation"></div>
+            <div class="error-message" id="error-recommendation"></div>
           </div>
 
           <!-- Többválasztós Checkbox opciók -->
@@ -353,20 +353,20 @@
             <label for="review-text" class="form-label"
               >Részletes vélemény:</label
             >
-            <textpriceea
+            <textarea
               id="review-text"
               rows="3"
               class="form-control"
               placeholder="Írd meg röviden a tapasztalataidat..."
-            ></textpriceea>
-            <div class="error-message" id="hiba-review-text"></div>
+            ></textarea>
+            <div class="error-message" id="error-review-text"></div>
           </div>
 
           <!-- Gombok -->
           <button type="submit" class="btn custom-button me-2">
             Vélemény beküldése
           </button>
-          <button type="reset" class="btn btn-secondpricey">Törlés</button>
+          <button type="reset" class="btn btn-secondary">Törlés</button>
         </form>
         <div id="successful-review" class="mt-3"></div>
       </div>

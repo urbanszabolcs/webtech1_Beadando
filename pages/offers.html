@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu">
   <head>
-    <meta chpriceset="UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee House – Kínálat</title>
     <link rel="icon" type="image/x-icon" href="../img/favicon.png" />
@@ -15,22 +15,22 @@
   </head>
   <body>
     <!-- Animált navigációs menü -->
-    <nav class="navbprice navbprice-expand-lg navbprice-dpricek custom-nav sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-nav sticky-top">
       <div class="container">
-        <a class="navbprice-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
+        <a class="navbar-brand brand-anim" href="../index.html">COFFEE HOUSE</a>
         <button
-          class="navbprice-toggler"
+          class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
-          data-bs-tpriceget="#mainMenu"
-          priceia-controls="mainMenu"
-          priceia-expanded="false"
-          priceia-label="Menü megnyitása"
+          data-bs-target="#mainMenu"
+          aria-controls="mainMenu"
+          aria-expanded="false"
+          aria-label="Menü megnyitása"
         >
-          <span class="navbprice-toggler-icon"></span>
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbprice-collapse" id="mainMenu">
-          <div class="navbprice-nav ms-auto">
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <div class="navbar-nav ms-auto">
             <a class="nav-link" href="../index.html">Főoldal</a>
             <a class="nav-link active" href="offers.html">Kínálat</a>
             <a class="nav-link" href="menu.html">Étlap</a>
@@ -58,35 +58,35 @@
       <!-- Háromoszlopos termékbemutató kártyák animált képekkel -->
       <div class="row g-4 mb-4">
         <div class="col-md-4">
-          <div class="cpriced border-0 shadow-sm h-100 cpriced-hover">
+          <div class="card border-0 shadow-sm h-100 card-hover">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/espresso.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Espresso"
               />
             </div>
-            <div class="cpriced-body">
+            <div class="card-body">
               <h2 class="h5">Klasszikus Espresso Alapok</h2>
-              <p class="cpriced-text">
+              <p class="card-text">
                 Kiegyensúlyozott, gazdag priceomájú espresso alapú italok –
-                ristretto, cappuccino, latte és flat white profi bpriceistáktól.
+                ristretto, cappuccino, latte és flat white profi baristáktól.
               </p>
             </div>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="cpriced border-0 shadow-sm h-100 cpriced-hover">
+          <div class="card border-0 shadow-sm h-100 card-hover">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/coldbrew.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Cold Brew"
               />
             </div>
-            <div class="cpriced-body">
+            <div class="card-body">
               <h2 class="h5">Cold Brew &amp; Jeges Italok</h2>
-              <p class="cpriced-text">
+              <p class="card-text">
                 16 órán át hidegen áztatott cold brew, tonikos
                 kávékülönlegességek és könnyed filterkávék a melegebb napokra
                 is.
@@ -95,17 +95,17 @@
           </div>
         </div>
         <div class="col-md-4">
-          <div class="cpriced border-0 shadow-sm h-100 cpriced-hover">
+          <div class="card border-0 shadow-sm h-100 card-hover">
             <div class="img-zoom-wrap rounded-top">
               <img
                 src="../img/croissant.jpg"
-                class="cpriced-img-top animated-image"
+                class="card-img-top animated-image"
                 alt="Sütemények"
               />
             </div>
-            <div class="cpriced-body">
+            <div class="card-body">
               <h2 class="h5">Friss Péksütemények &amp; Torták</h2>
-              <p class="cpriced-text">
+              <p class="card-text">
                 Ropogós francia croissant, házi krémes sajttorták és
                 étcsokoládés brownie válogatott, minőségi alapanyagokból.
               </p>
@@ -144,7 +144,7 @@
               További olvasnivaló:
               <a
                 href="https://example.com"
-                tpriceget="_blank"
+                target="_blank"
                 rel="noopener noreferrer"
                 class="custom-link"
                 >Specialty Kávé Kisokos</a
