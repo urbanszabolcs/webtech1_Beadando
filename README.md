@@ -1,29 +1,134 @@
-# Coffee House – statikus HTML-kiadás
+# Coffee House
 
-Ez az ág a Coffee House bemutató weboldalának egyszerű, statikus változata. HTML5, CSS3 és böngészőoldali JavaScript/jQuery használatával működik; nincs benne Node.js backend, admin felület vagy szerveroldali adattárolás.
+A static, responsive showcase website for a fictional Budapest coffee house, created for the **Web Technologies 1** assignment.
 
-## Megnyitás
+- **Author:** Urbán Szabolcs
+- **Neptun code:** V2WV3W
+- **Course:** Web Technologies 1
+- **Documentation date:** 2026-11-22
 
-Nyisd meg az `index.html` fájlt egy modern böngészőben, vagy szolgálj ki minden fájlt egy statikus webszerverről. A Bootstrap és jQuery CDN-ről töltődik be, ezért ezekhez internetkapcsolat szükséges.
+## Overview
 
-## Oldalak
+The project consists of one main page and six subpages built with HTML5, CSS3, Bootstrap 5.3.3, JavaScript, and jQuery 3.7.1. It has no Node.js backend or server-side data storage.
 
-| Oldal | Fájl |
+The website includes a daily offer, tasting notes, a guest coupon QR code, menu cards, a product modal, a photo gallery, reservation and review forms, and opening hours. Submitted reservations and reviews are stored in browser `localStorage`.
+
+## Run the Website
+
+Open `index.html` in a modern browser, or serve the repository with a static web server:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+Bootstrap and jQuery are loaded from CDNs, so an internet connection is required for those assets.
+
+## Pages
+
+| Page | File |
 |---|---|
-| Főoldal | `index.html` |
-| Kínálat | `pages/offers.html` |
-| Étlap | `pages/menu.html` |
-| Galéria | `pages/gallery.html` |
-| Asztalfoglalás | `pages/reservation.html` |
-| Vélemény | `pages/reviews.html` |
-| Elérhetőségek | `pages/contact.html` |
+| Home | `index.html` |
+| Offers | `pages/offers.html` |
+| Menu | `pages/menu.html` |
+| Gallery | `pages/gallery.html` |
+| Reservation | `pages/reservation.html` |
+| Reviews | `pages/reviews.html` |
+| Contact | `pages/contact.html` |
 
-## Űrlapok
+## Project Structure
 
-Az asztalfoglalás űrlapja a böngészőben ellenőrzi a kötelező adatokat, a nyitvatartást és az időpontot. A sikeres foglalás részletei megjelennek az oldalon, és a böngésző `localStorage` tárhelyére mentődnek, így ugyanabban a böngészőben újratöltés után is megmpriceadnak.
+```text
+coffee_house/
+├── index.html
+├── documentation.docx
+├── README.md
+├── pages/
+│   ├── offers.html
+│   ├── menu.html
+│   ├── gallery.html
+│   ├── reservation.html
+│   ├── reviews.html
+│   └── contact.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── img/
+```
 
-A véleményűrlap beküldött kártyái azonnal megjelennek a listában, és a böngésző `localStorage` tárhelyére mentődnek, így ugyanabban a böngészőben újratöltés után is láthatók. Az „Összes vélemény törlése” gomb eltávolítja az összes helyben tárolt véleményt. A vélemények sem kerülnek szerverre, más böngészőben vagy eszközön nem osztódnak meg.
+The subpages use `../` to reach the shared CSS, JavaScript, and image files. Shared navigation and styling are reused across all pages.
 
-Az űrlapok adatai nem kerülnek szerverre, nem osztódnak meg más böngészővel vagy eszközzel, és nem küldenek e-mailes értesítést. A weboldal működéséhez nincs szükség backend szerverre.
+## Features
 
-Ez egy tesztcélú, kitalált kávéház weboldala, nem valódi vállalkozás.
+### Home page
+
+- Daily offer selected by the current day of the week
+- Button for cycling to the next offer
+- Add and delete tasting notes
+- Show and hide a guest coupon QR code
+- Responsive navigation and hero section
+
+### Offers
+
+- Three product categories shown as cards
+- Ordered preparation steps
+- Additional options, syrups, and dietary choices
+- External specialty-coffee reference link
+
+### Menu
+
+- Seven products presented as animated cards
+- Bootstrap modal with image, name, price, and description
+- Summary table for category, package size, allergens, and price
+
+### Gallery
+
+- Six photos arranged in a responsive grid
+- Consistent 4:3 image cropping
+- Restartable staggered entrance animation
+
+### Reservation
+
+- Guest name, date, time, party size, and table preference
+- Optional decoration color and special request
+- Required terms acceptance
+- Date and opening-hours validation
+- Sunday and past dates are rejected
+- Successful reservations remain in `localStorage`
+
+### Reviews
+
+- Optional guest name and required visit date
+- Coffee, service, and atmosphere ratings from 1 to 5
+- Recommendation choice
+- Favorite-item checkboxes
+- Minimum 10-character review text
+- Review cards and the delete-all function use `localStorage`
+
+### Contact
+
+- Address, phone, email, and social links
+- Opening hours table
+- Link to the reservation page
+
+## Technologies
+
+- HTML5 semantic elements
+- CSS3 variables and element, ID, class, and attribute selectors
+- Bootstrap 5.3.3 responsive grid, navigation, and modal
+- JavaScript and jQuery 3.7.1
+- Browser `localStorage`
+
+## Testing Summary
+
+- Checked navigation and relative links across all pages
+- Checked the current-day offer and its button
+- Checked tasting-note creation and deletion
+- Checked QR-coupon show/hide behavior
+- Checked menu modal content and gallery animations
+- Checked reservation validation for past dates, Sundays, and opening hours
+- Checked review validation and browser storage
+
+This is a test project for a fictional coffee house. It does not send form data to a server or provide email notifications.
